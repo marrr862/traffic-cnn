@@ -1,4 +1,4 @@
-// Builds the Armenian defense deck thesis/presentation/DEFENSE.pptx (16 slides, one per section of
+// Builds the Armenian defense deck thesis/presentation/DEFENSE.pptx (17 slides, one per section of
 // thesis/DEFENSE_SPEECH_hy.md; each slide's speaker notes are that section of the speech).
 // Run: NODE_PATH=<folder with node_modules/pptxgenjs> node scripts/build_defense_hy.js [ui-crop.png]
 // Numbers come from chapter 5 of thesis/hy (reports/*.json); keep them in sync when results change.
@@ -225,7 +225,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
     'Սալիկային ռեժիմ փոքր մեքենաների համար (VisDrone 52,2%)',
     'CSV/JSON, ջերմային քարտեզ, հետագծեր, LOS ըստ ուղղությունների',
     'Հաշվարկի ստուգման գործիք էտալոնային նշագրմամբ',
-    '87 ավտոմատ թեստ (GitHub Actions)',
+    '89 ավտոմատ թեստ (GitHub Actions)',
   ]), { x: 7.0, y: 1.6, w: 5.7, h: 5.0, fontSize: 17, paraSpaceAfter: 10, valign: 'top' });
   notes(s, 9);
 }
@@ -329,7 +329,26 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   notes(s, 14);
 }
 
-// 15. Limitations and future work
+// 15. Results by weather and time of day
+{
+  const s = content('Արդյունքներն ըստ եղանակի և օրվա ժամի');
+  table(s, [
+    [head('Պայման'), head('Տեսանյութ'), head('Էտալոն'), head('F1'), head('Քանակի սխալ')],
+    ['Գիշեր', '6', '65', strong('0,962'), '+4,6%'],
+    ['Ամպամած', '6', '140', '0,929', '+10,7%'],
+    ['Արևոտ', '4', '125', '0,899', '−2,4%'],
+    [{ text: 'Անձրև', options: { bold: true, color: COL.red } }, '4', '58', { text: '0,842', options: { bold: true, color: COL.red } }, { text: '+29,3%', options: { bold: true, color: COL.red } }],
+    [strong('Ընդամենը'), strong('20'), strong('388'), strong('0,911'), strong('+8,2%')],
+  ], 0.6, 1.55, 7.2, [2.0, 1.3, 1.2, 1.2, 1.5], 15);
+  card(s, 8.1, 1.55, 4.6, 4.9, COL.light);
+  stat(s, 8.4, 1.8, 4.0, '14 / 19', 'անձրևի ավելորդ հատումներից՝ մեքենա, որը հետագծիչը կորցրել և գծից առաջ նոր համարով է գրանցել', COL.red);
+  text(s, 'Գիշերը ծրագիրը չի վատանում. ամենադժվարն անձրևն է', { x: 8.4, y: 4.6, w: 4.0, h: 1.4, fontSize: 16, bold: true, valign: 'top' });
+  text(s, 'UA-DETRAC-ի գնահատման 20 տեսանյութ, ByteTrack, ընտրված կանոններ, մոտոցիկլներն առանց։ Յուրաքանչյուր պայմանում 4–6 տեսանյութ է, ուստի փոքր տարբերությունները կարող են պատահական լինել։',
+    { x: 0.6, y: 6.55, w: 11.5, h: 0.5, fontSize: 12, color: COL.muted, italic: true, valign: 'top' });
+  notes(s, 15);
+}
+
+// 16. Limitations and future work
 {
   const s = content('Սահմանափակումներ և հետագա աշխատանք');
   card(s, 0.6, 1.55, 5.95, 5.1);
@@ -337,7 +356,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   text(s, bullets([
     'Արագությունը չի ստուգվել ռադարով կամ GPS-ով, տրամաչափումները մոտավոր են',
     'Մայրուղու տեսանյութի էտալոնը նախնական է',
-    'Գիշերը և վատ եղանակին առանձին գնահատում չկա',
+    'Գիշեր և անձրև՝ միայն 4–6 տեսանյութով, ձյուն և մառախուղ՝ չստուգված',
     'Մեկ seed, մոտոցիկլները UA-DETRAC-ում նշագրված չեն',
   ]), { x: 0.9, y: 2.35, w: 5.4, h: 4.1, fontSize: 15, paraSpaceAfter: 10, valign: 'top' });
   card(s, 6.75, 1.55, 5.95, 5.1, COL.asphalt);
@@ -345,13 +364,13 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   text(s, bullets([
     'YOLO26s-ի երկարացված ուսուցում ավելի մեծ հիշողությամբ',
     'Արագության ստուգում BrnoCompSpeed հավաքածուով',
-    'Գիշերային և անձրևային տեսանյութերի գնահատում',
+    'Կորցրած հետագծի վերականգնում (անձրև)',
     'Արտահանում Core ML և ONNX ձևաչափերով',
   ]), { x: 7.05, y: 2.35, w: 5.4, h: 4.1, fontSize: 15, paraSpaceAfter: 10, color: 'D5DCE0', valign: 'top' });
-  notes(s, 15);
+  notes(s, 16);
 }
 
-// 16. Conclusions
+// 17. Conclusions
 {
   const s = pres.addSlide({ masterName: 'DARK' });
   text(s, 'Եզրակացություններ', { x: 0.7, y: 0.5, w: 12, h: 0.9, fontSize: 34, bold: true, color: COL.white, valign: 'middle' });
@@ -359,13 +378,13 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
     'Ամբողջական և վերարտադրելի համակարգ՝ տվյալներից մինչև ինտենսիվություն, արագություն, խտություն և LOS',
     '90,2% mAP50 ճանապարհային տեսախցիկներում (MIO-TCD), 51,4%՝ VisDrone-ում',
     'Անկախ UA-DETRAC տեսանյութերում՝ 95% գտնված հատումներ, F1 0,911, քանակի սխալ +8%',
-    '87 ավտոմատ թեստ, կոդը և մոդելները՝ GitHub-ում',
+    '89 ավտոմատ թեստ, կոդը և մոդելները՝ GitHub-ում',
   ].forEach((r, i) => {
     badge(s, 0.7, 1.75 + i * 1.05, String(i + 1));
     text(s, r, { x: 1.55, y: 1.7 + i * 1.05, w: 10.9, h: 0.75, fontSize: 18, color: COL.white, valign: 'middle' });
   });
   text(s, 'Շնորհակալություն ուշադրության համար', { x: 0.7, y: 6.25, w: 12, h: 0.6, fontSize: 22, bold: true, color: COL.marking });
-  notes(s, 16);
+  notes(s, 17);
 }
 
 pres.writeFile({ fileName: OUT }).then(() => console.log('Saved', OUT));
