@@ -37,18 +37,20 @@ Test mAP — на test-части собственного набора данн
 
 Сравнение архитектур YOLOv8s / YOLO11s / YOLO26s при одинаковом рецепте и подсчёт на UA-DETRAC — reports/MODEL_COMPARISON.md: YOLO26s лучшая из 8-эпоховых (val mAP50–95 45,5%, F1 подсчёта 0,883), но рекомендуемой по правилу выбора на validation остаётся vehicle-road-yolov8s-long (47,2%).
 
+Подсчёт на UA-DETRAC по погоде (reports/DETRAC_BY_WEATHER.md, рекомендуемая модель, без мотоциклов): F1 ночью 0,962, в облачную погоду 0,929, в солнечную 0,899, в дождь 0,842. В дождь лишние пересечения дают в основном машины, получившие новый номер трекера прямо перед линией.
+
 Обученные веса четырех основных моделей (vehicle-road-yolov8s-long, vehicle-road-yolov8s, vehicle-road-combined, vehicle-hires-960) и демонстрационные видео скачиваются командой `python scripts/download_assets.py` (релиз v1.0 на GitHub).
 
 ## Проверки и материалы
 
-87 автоматических проверок (`python -m pytest tests`) охватывают геометрию, калибровку, смену ID, соседние машины, тайлинг, преобразование разметки, сопоставление событий, источники видео, интерфейс и обработку видео. Проверки, требующие локальных весов или результатов, пропускаются при их отсутствии. Точность CNN определяется отдельными экспериментами.
+89 автоматических проверок (`python -m pytest tests`) охватывают геометрию, калибровку, смену ID, соседние машины, тайлинг, преобразование разметки, сопоставление событий, источники видео, интерфейс и обработку видео. Проверки, требующие локальных весов или результатов, пропускаются при их отсутствии. Точность CNN определяется отдельными экспериментами.
 
-Интерфейс: http://127.0.0.1:8501. Запуск: run_app.command. Инструкции: README.md, QUICKSTART.md. Метрики: reports/EXPERIMENT_REPORT.md, reports/DETRAC_RESULTS.md, reports/DETRAC_COUNTING.md, reports/COUNTING_RULES.md, reports/MODEL_COMPARISON.md, reports/RESOLUTION_RESULTS.md. Текст: thesis/DIPLOMA.docx. Презентация: thesis/presentation/DEFENSE.pptx. Материал выступления: thesis/DEFENSE_NOTES.md.
+Интерфейс: http://127.0.0.1:8501. Запуск: run_app.command. Инструкции: README.md, QUICKSTART.md. Метрики: reports/EXPERIMENT_REPORT.md, reports/DETRAC_RESULTS.md, reports/DETRAC_COUNTING.md, reports/COUNTING_RULES.md, reports/MODEL_COMPARISON.md, reports/DETRAC_BY_WEATHER.md, reports/RESOLUTION_RESULTS.md. Текст: thesis/DIPLOMA.docx. Презентация: thesis/presentation/DEFENSE.pptx. Материал выступления: thesis/DEFENSE_NOTES.md.
 
 ## Что осталось
 
-- thesis/DIPLOMA.docx обновлён 7 ноября: текст на армянском (thesis/hy/*.md → scripts/build_thesis_hy.py), рекомендуемая модель vehicle-road-yolov8s-long, MIO-TCD, тайлинг, скорость, плотность/LOS, UA-DETRAC, проверка ускоренного видео. Русская версия от 10 октября — thesis/archive/. Презентация thesis/presentation/DEFENSE.pptx обновлена 11 ноября: 12 слайдов на армянском для доклада на 10 минут, текст выступления в заметках (scripts/build_defense_hy.js). Старая русская версия — thesis/archive/.
-- Титульные сведения и требования кафедры не предоставлены.
+- Текст диплома и презентация обновлены под работу 15–18 ноября (PR #10, #12), титульный лист и руководитель заполнены (PR #13), правки автора и официальные формы внесены (PR #14).
+- Разбивка подсчёта UA-DETRAC по погоде и времени суток (reports/DETRAC_BY_WEATHER.md) пока не внесена в текст диплома.
 - Разметка подсчета для демонстрационных роликов предварительная и требует независимой проверки человеком.
 
 ## Ограничения
