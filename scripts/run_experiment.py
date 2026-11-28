@@ -34,7 +34,7 @@ def run(args):
     else:
         model = YOLO(weights or ('yolov8n.yaml' if args.scratch else 'yolov8n.pt'))
         model.train(data=str(data),epochs=args.epochs,imgsz=args.imgsz,batch=args.batch,
-                    device=args.device,workers=0,seed=42,pretrained=not args.scratch,
+                    device=args.device,workers=getattr(args,'workers',0),seed=42,pretrained=not args.scratch,
                     project=str(ROOT/'runs/experiments'),name=args.name,exist_ok=False,
                     patience=10,cache=False,close_mosaic=min(5,args.epochs),plots=True,
                     optimizer=getattr(args,'optimizer','auto'),lr0=getattr(args,'lr0',.01))
@@ -83,5 +83,6 @@ if __name__ == '__main__':
     parser.add_argument('--imgsz',type=int,default=416)
     parser.add_argument('--batch',type=int,default=8)
     parser.add_argument('--device',default='mps')
+    parser.add_argument('--workers',type=int,default=0,help='Data loader workers (0 on the Mac; 4 or more on a CUDA machine)')
     parser.add_argument('--resume',action='store_true',help='Continue an interrupted experiment from its last.pt (give the same --name, --data and --weights)')
     run(parser.parse_args())
