@@ -1,0 +1,18 @@
+# As combined-road.yaml, but with every MIO-TCD training image (93 642) instead of the 30 000 subset.
+# val and test are unchanged, so results are directly comparable with combined-road.yaml.
+path: /Users/macbook/Desktop/traffic-cnn/data
+train:
+  - visdrone-vehicles/augmentation-full-train.txt
+  - mio-tcd-yolo/images/train
+val:
+  - visdrone-vehicles/images/val
+  - mio-tcd-yolo/images/val
+test:
+  - visdrone-vehicles/images/test
+  - mio-tcd-yolo/images/test
+names:
+  0: car
+  1: van
+  2: truck
+  3: bus
+  4: motorcycle
