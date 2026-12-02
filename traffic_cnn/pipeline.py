@@ -147,7 +147,7 @@ def analyze(args):
                     tracks.observe(identity,point,cls,confidence,n)
                     heat.add(point)
                     motion.update(identity,point,box[3]-box[1],n)
-                    kmh, world, inside = None, (None,None), False
+                    kmh, world, inside, lane = None, (None,None), False, None
                     if calibration is not None:
                         kmh = speed.update(identity,point,n,t=t_now)
                         inside = calibration.contains(point)
@@ -155,10 +155,11 @@ def analyze(args):
                             in_zone += 1
                             zone_observations.append((n,identity))
                             world = tuple(calibration.to_world(point)[0])
+                            lane = calibration.lane_of(point)
                     if kmh is not None:
                         labels.append((box,f'{kmh:.0f} km/h'))
                     track_table.write(n,t_now,identity,raw,model.names[cls],confidence,point,box,world,kmh)
-                    lines.update(identity,point,box,frame_boxes,n,t_now,model.names[cls],kmh,inside)
+                    lines.update(identity,point,box,frame_boxes,n,t_now,model.names[cls],kmh,inside,lane)
             stat = dict(frame=n,time_seconds=round(t_now,4),visible_tracked_vehicles=visible,cumulative_crossings=len(lines.events))
             if calibration is not None:
                 k, k_lane = zone_density(in_zone,calibration.length_m,calibration.lanes)

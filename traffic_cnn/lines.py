@@ -18,9 +18,10 @@ class CountingLines:
         self.events, self.line_events, self.zone_events, self.duplicates = [], [], [], []
         self.counts = Counter()
 
-    def update(self, identity, point, box, frame_boxes, frame, t, vehicle_class, kmh, in_zone):
+    def update(self, identity, point, box, frame_boxes, frame, t, vehicle_class, kmh, in_zone, lane=None):
         """Feed one observation to every line; returns the main-line event when this observation crosses it."""
         time_seconds, speed_kmh = round(t,4), '' if kmh is None else round(kmh,2)
+        lane = '' if lane is None else lane
         main_event = None
         for index,(counter,guard) in enumerate(zip(self.counters,self.guards)):
             direction = counter.update(identity,point,frame,size=box[3]-box[1])
@@ -35,7 +36,7 @@ class CountingLines:
             if index == 0:
                 self.counts[direction] += 1
                 main_event = dict(frame=frame,time_seconds=time_seconds,track_id=identity,vehicle_class=vehicle_class,
-                                  direction=direction,speed_kmh=speed_kmh)
+                                  direction=direction,speed_kmh=speed_kmh,lane=lane)
                 self.events.append(main_event)
                 if in_zone:
                     self.zone_events.append(main_event)
@@ -43,7 +44,7 @@ class CountingLines:
                 self.line_events.append(main_event)
             else:
                 self.line_events.append(dict(line_id=index,frame=frame,time_seconds=time_seconds,track_id=identity,
-                                             vehicle_class=vehicle_class,direction=direction,speed_kmh=speed_kmh))
+                                             vehicle_class=vehicle_class,direction=direction,speed_kmh=speed_kmh,lane=lane))
         return main_event
 
     def forget(self, frame):

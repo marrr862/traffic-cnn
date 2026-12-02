@@ -95,6 +95,19 @@ class Calibration:
         """True when an image point lies inside the calibrated road region."""
         return point_in_polygon(point, self.image_points)
 
+    def lane_of(self, point):
+        """Lane number (1 = smallest world X) of an image point, or None without a lane count or outside the region.
+
+        Lanes are taken as equal-width strips across the calibrated width; a road whose lanes differ in
+        width or that has a median strip is only approximated.
+        """
+        if not self.lanes or not self.contains(point):
+            return None
+        xs = [p[0] for p in self.world_points]
+        low, width = min(xs), max(xs) - min(xs)
+        x = float(self.to_world(point)[0][0])
+        return min(self.lanes, max(1, int((x - low) / width * self.lanes) + 1))
+
     def segment_share(self, line, samples=100):
         """Share of the counting segment x1 y1 x2 y2 that lies inside the calibrated region."""
         x1, y1, x2, y2 = line

@@ -67,6 +67,22 @@ def build(run):
     return summary
 
 
+def lane_counts(events, lanes, duration_seconds):
+    """Main-line crossings per lane (from the road position at the crossing) with direction and hourly flow.
+
+    None without a lane count; crossings outside the calibrated region have no lane and are reported apart.
+    """
+    if not lanes:
+        return None
+    rows = []
+    for lane in range(1,lanes+1):
+        own = [e for e in events if e.get('lane') == lane]
+        rows.append(dict(lane=lane,crossings=len(own),by_direction=dict(Counter(e['direction'] for e in own)),
+                         by_class=dict(Counter(e['vehicle_class'] for e in own)),flow_vehicles_per_hour=len(own)*3600/duration_seconds))
+    return dict(lanes=rows,without_lane=sum(e.get('lane') in ('',None) for e in events),
+                method='Equal-width lanes across the calibrated width, numbered from world X = 0; position at the crossing frame.')
+
+
 def _describe(video):
     from .sources import describe
     return describe(video)
@@ -98,6 +114,7 @@ def _calibrated(summary, run):
         summary['density'].update(level_of_service_unadjusted=summary['density']['level_of_service'],level_of_service=hcm['level_of_service'],
                                   by_direction=hcm['by_direction'],heavy_vehicle_pce=hcm['heavy_vehicle_pce'],
                                   los_method='HCM density thresholds in passenger cars per km per lane, per travel direction; an indication only (HCM grades 15-minute periods).')
+    summary['by_lane'] = lane_counts(events,calibration.lanes,n/run.time_fps)
     typical = summary['speed']['all_tracks']['median_kmh']
     summary['speed']['implausible_measurement_share'] = speed.rejected_share()
     summary['speed']['raw_median_kmh'] = speed.raw_median()
