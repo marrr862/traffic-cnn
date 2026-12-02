@@ -1,0 +1,2029 @@
+{
+ "rules": {
+  "start_crossings": false,
+  "jump_fraction": null,
+  "min_age": 10
+ },
+ "chosen": {
+  "stitch": null,
+  "approach": 12
+ },
+ "grid": [
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 633,
+     "matched": 533,
+     "precision": 0.8420221169036335,
+     "recall": 0.9500891265597148,
+     "f1": 0.8927973199329984,
+     "total_count_error": 0.12834224598930483,
+     "mape": 0.1684646096991692,
+     "class_accuracy": 0.9831144465290806
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9888268156424581
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 209,
+     "matched": 182,
+     "precision": 0.8708133971291866,
+     "recall": 0.9680851063829787,
+     "f1": 0.9168765743073047,
+     "total_count_error": 0.11170212765957446,
+     "mape": 0.08146224146224146,
+     "class_accuracy": 0.9725274725274725
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 3
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 633,
+     "matched": 533,
+     "precision": 0.8420221169036335,
+     "recall": 0.9500891265597148,
+     "f1": 0.8927973199329984,
+     "total_count_error": 0.12834224598930483,
+     "mape": 0.1684646096991692,
+     "class_accuracy": 0.9831144465290806
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9888268156424581
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 209,
+     "matched": 182,
+     "precision": 0.8708133971291866,
+     "recall": 0.9680851063829787,
+     "f1": 0.9168765743073047,
+     "total_count_error": 0.11170212765957446,
+     "mape": 0.08146224146224146,
+     "class_accuracy": 0.9725274725274725
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 5
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 633,
+     "matched": 533,
+     "precision": 0.8420221169036335,
+     "recall": 0.9500891265597148,
+     "f1": 0.8927973199329984,
+     "total_count_error": 0.12834224598930483,
+     "mape": 0.1684646096991692,
+     "class_accuracy": 0.9831144465290806
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9888268156424581
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 209,
+     "matched": 182,
+     "precision": 0.8708133971291866,
+     "recall": 0.9680851063829787,
+     "f1": 0.9168765743073047,
+     "total_count_error": 0.11170212765957446,
+     "mape": 0.08146224146224146,
+     "class_accuracy": 0.9725274725274725
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 8
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 633,
+     "matched": 533,
+     "precision": 0.8420221169036335,
+     "recall": 0.9500891265597148,
+     "f1": 0.8927973199329984,
+     "total_count_error": 0.12834224598930483,
+     "mape": 0.1684646096991692,
+     "class_accuracy": 0.9831144465290806
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9888268156424581
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 209,
+     "matched": 182,
+     "precision": 0.8708133971291866,
+     "recall": 0.9680851063829787,
+     "f1": 0.9168765743073047,
+     "total_count_error": 0.11170212765957446,
+     "mape": 0.08146224146224146,
+     "class_accuracy": 0.9725274725274725
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 10
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 606,
+     "matched": 527,
+     "precision": 0.8696369636963697,
+     "recall": 0.9393939393939394,
+     "f1": 0.9031705227077977,
+     "total_count_error": 0.08021390374331551,
+     "mape": 0.14900378334589578,
+     "class_accuracy": 0.9829222011385199
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 191,
+     "matched": 176,
+     "precision": 0.9214659685863874,
+     "recall": 0.9312169312169312,
+     "f1": 0.9263157894736842,
+     "total_count_error": 0.010582010582010581,
+     "mape": 0.04709219858156028,
+     "class_accuracy": 0.9886363636363636
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 179,
+     "matched": 151,
+     "precision": 0.8435754189944135,
+     "recall": 0.949685534591195,
+     "f1": 0.893491124260355,
+     "total_count_error": 0.12578616352201258,
+     "mape": 0.1461269044964697,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 30,
+     "matched": 21,
+     "precision": 0.7,
+     "recall": 0.84,
+     "f1": 0.7636363636363637,
+     "total_count_error": 0.2,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 206,
+     "matched": 179,
+     "precision": 0.8689320388349514,
+     "recall": 0.9521276595744681,
+     "f1": 0.9086294416243654,
+     "total_count_error": 0.09574468085106383,
+     "mape": 0.08461159211159211,
+     "class_accuracy": 0.9720670391061452
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 12
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 599,
+     "matched": 524,
+     "precision": 0.8747913188647746,
+     "recall": 0.9340463458110517,
+     "f1": 0.903448275862069,
+     "total_count_error": 0.0677361853832442,
+     "mape": 0.14890016650600535,
+     "class_accuracy": 0.982824427480916
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 188,
+     "matched": 175,
+     "precision": 0.9308510638297872,
+     "recall": 0.9259259259259259,
+     "f1": 0.9283819628647215,
+     "total_count_error": -0.005291005291005291,
+     "mape": 0.043546099290780134,
+     "class_accuracy": 0.9885714285714285
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 176,
+     "matched": 150,
+     "precision": 0.8522727272727273,
+     "recall": 0.9433962264150944,
+     "f1": 0.8955223880597015,
+     "total_count_error": 0.1069182389937107,
+     "mape": 0.1354022668153103,
+     "class_accuracy": 0.9933333333333333
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 30,
+     "matched": 21,
+     "precision": 0.7,
+     "recall": 0.84,
+     "f1": 0.7636363636363637,
+     "total_count_error": 0.2,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 205,
+     "matched": 178,
+     "precision": 0.8682926829268293,
+     "recall": 0.9468085106382979,
+     "f1": 0.905852417302799,
+     "total_count_error": 0.09042553191489362,
+     "mape": 0.09711159211159211,
+     "class_accuracy": 0.9719101123595506
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 15
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 591,
+     "matched": 519,
+     "precision": 0.8781725888324873,
+     "recall": 0.9251336898395722,
+     "f1": 0.9010416666666666,
+     "total_count_error": 0.053475935828877004,
+     "mape": 0.1517705534314611,
+     "class_accuracy": 0.9826589595375722
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 183,
+     "matched": 172,
+     "precision": 0.9398907103825137,
+     "recall": 0.91005291005291,
+     "f1": 0.9247311827956989,
+     "total_count_error": -0.031746031746031744,
+     "mape": 0.06439716312056738,
+     "class_accuracy": 0.9883720930232558
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 175,
+     "matched": 149,
+     "precision": 0.8514285714285714,
+     "recall": 0.9371069182389937,
+     "f1": 0.8922155688622755,
+     "total_count_error": 0.10062893081761007,
+     "mape": 0.14206893348197697,
+     "class_accuracy": 0.9932885906040269
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 30,
+     "matched": 22,
+     "precision": 0.7333333333333333,
+     "recall": 0.88,
+     "f1": 0.8,
+     "total_count_error": 0.2,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9545454545454546
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 203,
+     "matched": 176,
+     "precision": 0.8669950738916257,
+     "recall": 0.9361702127659575,
+     "f1": 0.9002557544757033,
+     "total_count_error": 0.0797872340425532,
+     "mape": 0.08769360269360268,
+     "class_accuracy": 0.9715909090909091
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 20
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 569,
+     "matched": 504,
+     "precision": 0.8857644991212654,
+     "recall": 0.8983957219251337,
+     "f1": 0.8920353982300885,
+     "total_count_error": 0.0142602495543672,
+     "mape": 0.16062921672093464,
+     "class_accuracy": 0.9821428571428571
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 174,
+     "matched": 165,
+     "precision": 0.9482758620689655,
+     "recall": 0.873015873015873,
+     "f1": 0.9090909090909091,
+     "total_count_error": -0.07936507936507936,
+     "mape": 0.09631205673758865,
+     "class_accuracy": 0.9878787878787879
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 167,
+     "matched": 145,
+     "precision": 0.8682634730538922,
+     "recall": 0.9119496855345912,
+     "f1": 0.8895705521472392,
+     "total_count_error": 0.050314465408805034,
+     "mape": 0.13544685990338162,
+     "class_accuracy": 0.993103448275862
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 29,
+     "matched": 22,
+     "precision": 0.7586206896551724,
+     "recall": 0.88,
+     "f1": 0.8148148148148148,
+     "total_count_error": 0.16,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9545454545454546
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 199,
+     "matched": 172,
+     "precision": 0.864321608040201,
+     "recall": 0.9148936170212766,
+     "f1": 0.8888888888888888,
+     "total_count_error": 0.05851063829787234,
+     "mape": 0.10528619528619529,
+     "class_accuracy": 0.9709302325581395
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": null,
+    "approach": 25
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 557,
+     "matched": 491,
+     "precision": 0.881508078994614,
+     "recall": 0.875222816399287,
+     "f1": 0.8783542039355993,
+     "total_count_error": -0.0071301247771836,
+     "mape": 0.16581349209620963,
+     "class_accuracy": 0.9837067209775967
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 167,
+     "matched": 158,
+     "precision": 0.9461077844311377,
+     "recall": 0.8359788359788359,
+     "f1": 0.8876404494382022,
+     "total_count_error": -0.1164021164021164,
+     "mape": 0.12113475177304965,
+     "class_accuracy": 0.9873417721518988
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 164,
+     "matched": 142,
+     "precision": 0.8658536585365854,
+     "recall": 0.8930817610062893,
+     "f1": 0.8792569659442725,
+     "total_count_error": 0.031446540880503145,
+     "mape": 0.1267512077294686,
+     "class_accuracy": 0.9929577464788732
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 29,
+     "matched": 21,
+     "precision": 0.7241379310344828,
+     "recall": 0.84,
+     "f1": 0.7777777777777778,
+     "total_count_error": 0.16,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 197,
+     "matched": 170,
+     "precision": 0.8629441624365483,
+     "recall": 0.9042553191489362,
+     "f1": 0.8831168831168831,
+     "total_count_error": 0.047872340425531915,
+     "mape": 0.11671476671476673,
+     "class_accuracy": 0.9764705882352941
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 10,
+     "overlap": 0.5
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 634,
+     "matched": 533,
+     "precision": 0.8406940063091483,
+     "recall": 0.9500891265597148,
+     "f1": 0.8920502092050209,
+     "total_count_error": 0.13012477718360071,
+     "mape": 0.1701452819680768,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 210,
+     "matched": 182,
+     "precision": 0.8666666666666667,
+     "recall": 0.9680851063829787,
+     "f1": 0.914572864321608,
+     "total_count_error": 0.11702127659574468,
+     "mape": 0.08717652717652717,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 10,
+     "overlap": 0.3
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 637,
+     "matched": 533,
+     "precision": 0.8367346938775511,
+     "recall": 0.9500891265597148,
+     "f1": 0.8898163606010017,
+     "total_count_error": 0.1354723707664884,
+     "mape": 0.17501611919185517,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 213,
+     "matched": 182,
+     "precision": 0.8544600938967136,
+     "recall": 0.9680851063829787,
+     "f1": 0.9077306733167082,
+     "total_count_error": 0.13297872340425532,
+     "mape": 0.10373737373737373,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 10,
+     "overlap": 0.2
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 639,
+     "matched": 533,
+     "precision": 0.8341158059467919,
+     "recall": 0.9500891265597148,
+     "f1": 0.8883333333333333,
+     "total_count_error": 0.13903743315508021,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 215,
+     "matched": 182,
+     "precision": 0.8465116279069768,
+     "recall": 0.9680851063829787,
+     "f1": 0.9032258064516129,
+     "total_count_error": 0.14361702127659576,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 10,
+     "overlap": 0.1
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 641,
+     "matched": 533,
+     "precision": 0.8315132605304212,
+     "recall": 0.9500891265597148,
+     "f1": 0.8868552412645591,
+     "total_count_error": 0.14260249554367202,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 217,
+     "matched": 182,
+     "precision": 0.8387096774193549,
+     "recall": 0.9680851063829787,
+     "f1": 0.8987654320987655,
+     "total_count_error": 0.15425531914893617,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 20,
+     "overlap": 0.5
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 634,
+     "matched": 533,
+     "precision": 0.8406940063091483,
+     "recall": 0.9500891265597148,
+     "f1": 0.8920502092050209,
+     "total_count_error": 0.13012477718360071,
+     "mape": 0.1701452819680768,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 210,
+     "matched": 182,
+     "precision": 0.8666666666666667,
+     "recall": 0.9680851063829787,
+     "f1": 0.914572864321608,
+     "total_count_error": 0.11702127659574468,
+     "mape": 0.08717652717652717,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 20,
+     "overlap": 0.3
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 637,
+     "matched": 533,
+     "precision": 0.8367346938775511,
+     "recall": 0.9500891265597148,
+     "f1": 0.8898163606010017,
+     "total_count_error": 0.1354723707664884,
+     "mape": 0.17501611919185517,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 213,
+     "matched": 182,
+     "precision": 0.8544600938967136,
+     "recall": 0.9680851063829787,
+     "f1": 0.9077306733167082,
+     "total_count_error": 0.13297872340425532,
+     "mape": 0.10373737373737373,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 20,
+     "overlap": 0.2
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 639,
+     "matched": 533,
+     "precision": 0.8341158059467919,
+     "recall": 0.9500891265597148,
+     "f1": 0.8883333333333333,
+     "total_count_error": 0.13903743315508021,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9774859287054409
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9867549668874173
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 215,
+     "matched": 182,
+     "precision": 0.8465116279069768,
+     "recall": 0.9680851063829787,
+     "f1": 0.9032258064516129,
+     "total_count_error": 0.14361702127659576,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 20,
+     "overlap": 0.1
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 640,
+     "matched": 531,
+     "precision": 0.8296875,
+     "recall": 0.946524064171123,
+     "f1": 0.884263114071607,
+     "total_count_error": 0.1408199643493761,
+     "mape": 0.17602763490925324,
+     "class_accuracy": 0.9774011299435028
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 150,
+     "precision": 0.7978723404255319,
+     "recall": 0.9433962264150944,
+     "f1": 0.8645533141210374,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9866666666666667
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 216,
+     "matched": 181,
+     "precision": 0.8379629629629629,
+     "recall": 0.9627659574468085,
+     "f1": 0.8960396039603961,
+     "total_count_error": 0.14893617021276595,
+     "mape": 0.10717652717652718,
+     "class_accuracy": 0.9668508287292817
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 30,
+     "overlap": 0.5
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 634,
+     "matched": 533,
+     "precision": 0.8406940063091483,
+     "recall": 0.9500891265597148,
+     "f1": 0.8920502092050209,
+     "total_count_error": 0.13012477718360071,
+     "mape": 0.1701452819680768,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 210,
+     "matched": 182,
+     "precision": 0.8666666666666667,
+     "recall": 0.9680851063829787,
+     "f1": 0.914572864321608,
+     "total_count_error": 0.11702127659574468,
+     "mape": 0.08717652717652717,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 30,
+     "overlap": 0.3
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 637,
+     "matched": 533,
+     "precision": 0.8367346938775511,
+     "recall": 0.9500891265597148,
+     "f1": 0.8898163606010017,
+     "total_count_error": 0.1354723707664884,
+     "mape": 0.17501611919185517,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 213,
+     "matched": 182,
+     "precision": 0.8544600938967136,
+     "recall": 0.9680851063829787,
+     "f1": 0.9077306733167082,
+     "total_count_error": 0.13297872340425532,
+     "mape": 0.10373737373737373,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 30,
+     "overlap": 0.2
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 639,
+     "matched": 533,
+     "precision": 0.8341158059467919,
+     "recall": 0.9500891265597148,
+     "f1": 0.8883333333333333,
+     "total_count_error": 0.13903743315508021,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9774859287054409
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9867549668874173
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 215,
+     "matched": 182,
+     "precision": 0.8465116279069768,
+     "recall": 0.9680851063829787,
+     "f1": 0.9032258064516129,
+     "total_count_error": 0.14361702127659576,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 30,
+     "overlap": 0.1
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 640,
+     "matched": 531,
+     "precision": 0.8296875,
+     "recall": 0.946524064171123,
+     "f1": 0.884263114071607,
+     "total_count_error": 0.1408199643493761,
+     "mape": 0.17602763490925324,
+     "class_accuracy": 0.975517890772128
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9776536312849162
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 150,
+     "precision": 0.7978723404255319,
+     "recall": 0.9433962264150944,
+     "f1": 0.8645533141210374,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9866666666666667
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 216,
+     "matched": 181,
+     "precision": 0.8379629629629629,
+     "recall": 0.9627659574468085,
+     "f1": 0.8960396039603961,
+     "total_count_error": 0.14893617021276595,
+     "mape": 0.10717652717652718,
+     "class_accuracy": 0.9668508287292817
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 50,
+     "overlap": 0.5
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 634,
+     "matched": 533,
+     "precision": 0.8406940063091483,
+     "recall": 0.9500891265597148,
+     "f1": 0.8920502092050209,
+     "total_count_error": 0.13012477718360071,
+     "mape": 0.1701452819680768,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 210,
+     "matched": 182,
+     "precision": 0.8666666666666667,
+     "recall": 0.9680851063829787,
+     "f1": 0.914572864321608,
+     "total_count_error": 0.11702127659574468,
+     "mape": 0.08717652717652717,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 50,
+     "overlap": 0.3
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 637,
+     "matched": 533,
+     "precision": 0.8367346938775511,
+     "recall": 0.9500891265597148,
+     "f1": 0.8898163606010017,
+     "total_count_error": 0.1354723707664884,
+     "mape": 0.17501611919185517,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 213,
+     "matched": 182,
+     "precision": 0.8544600938967136,
+     "recall": 0.9680851063829787,
+     "f1": 0.9077306733167082,
+     "total_count_error": 0.13297872340425532,
+     "mape": 0.10373737373737373,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 50,
+     "overlap": 0.2
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 639,
+     "matched": 533,
+     "precision": 0.8341158059467919,
+     "recall": 0.9500891265597148,
+     "f1": 0.8883333333333333,
+     "total_count_error": 0.13903743315508021,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9774859287054409
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9867549668874173
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 215,
+     "matched": 182,
+     "precision": 0.8465116279069768,
+     "recall": 0.9680851063829787,
+     "f1": 0.9032258064516129,
+     "total_count_error": 0.14361702127659576,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 50,
+     "overlap": 0.1
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 640,
+     "matched": 531,
+     "precision": 0.8296875,
+     "recall": 0.946524064171123,
+     "f1": 0.884263114071607,
+     "total_count_error": 0.1408199643493761,
+     "mape": 0.17602763490925324,
+     "class_accuracy": 0.975517890772128
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9776536312849162
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 150,
+     "precision": 0.7978723404255319,
+     "recall": 0.9433962264150944,
+     "f1": 0.8645533141210374,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9866666666666667
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 216,
+     "matched": 181,
+     "precision": 0.8379629629629629,
+     "recall": 0.9627659574468085,
+     "f1": 0.8960396039603961,
+     "total_count_error": 0.14893617021276595,
+     "mape": 0.10717652717652718,
+     "class_accuracy": 0.9668508287292817
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 75,
+     "overlap": 0.5
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 634,
+     "matched": 533,
+     "precision": 0.8406940063091483,
+     "recall": 0.9500891265597148,
+     "f1": 0.8920502092050209,
+     "total_count_error": 0.13012477718360071,
+     "mape": 0.1701452819680768,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 210,
+     "matched": 182,
+     "precision": 0.8666666666666667,
+     "recall": 0.9680851063829787,
+     "f1": 0.914572864321608,
+     "total_count_error": 0.11702127659574468,
+     "mape": 0.08717652717652717,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 75,
+     "overlap": 0.3
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 637,
+     "matched": 533,
+     "precision": 0.8367346938775511,
+     "recall": 0.9500891265597148,
+     "f1": 0.8898163606010017,
+     "total_count_error": 0.1354723707664884,
+     "mape": 0.17501611919185517,
+     "class_accuracy": 0.9793621013133208
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9933774834437086
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 213,
+     "matched": 182,
+     "precision": 0.8544600938967136,
+     "recall": 0.9680851063829787,
+     "f1": 0.9077306733167082,
+     "total_count_error": 0.13297872340425532,
+     "mape": 0.10373737373737373,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 75,
+     "overlap": 0.2
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 639,
+     "matched": 533,
+     "precision": 0.8341158059467919,
+     "recall": 0.9500891265597148,
+     "f1": 0.8883333333333333,
+     "total_count_error": 0.13903743315508021,
+     "mape": 0.17711695952798961,
+     "class_accuracy": 0.9774859287054409
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9832402234636871
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 151,
+     "precision": 0.8031914893617021,
+     "recall": 0.949685534591195,
+     "f1": 0.8703170028818443,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9867549668874173
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 215,
+     "matched": 182,
+     "precision": 0.8465116279069768,
+     "recall": 0.9680851063829787,
+     "f1": 0.9032258064516129,
+     "total_count_error": 0.14361702127659576,
+     "mape": 0.11088023088023088,
+     "class_accuracy": 0.967032967032967
+    }
+   }
+  },
+  {
+   "variant": {
+    "stitch": {
+     "max_gap": 75,
+     "overlap": 0.1
+    },
+    "approach": 0
+   },
+   "development": {
+    "all": {
+     "reference": 561,
+     "predicted": 640,
+     "matched": 531,
+     "precision": 0.8296875,
+     "recall": 0.946524064171123,
+     "f1": 0.884263114071607,
+     "total_count_error": 0.1408199643493761,
+     "mape": 0.17602763490925324,
+     "class_accuracy": 0.975517890772128
+    },
+    "sunny": {
+     "reference": 189,
+     "predicted": 200,
+     "matched": 179,
+     "precision": 0.895,
+     "recall": 0.9470899470899471,
+     "f1": 0.9203084832904884,
+     "total_count_error": 0.0582010582010582,
+     "mape": 0.07900709219858155,
+     "class_accuracy": 0.9776536312849162
+    },
+    "cloudy": {
+     "reference": 159,
+     "predicted": 188,
+     "matched": 150,
+     "precision": 0.7978723404255319,
+     "recall": 0.9433962264150944,
+     "f1": 0.8645533141210374,
+     "total_count_error": 0.18238993710691823,
+     "mape": 0.19629412857673728,
+     "class_accuracy": 0.9866666666666667
+    },
+    "rainy": {
+     "reference": 25,
+     "predicted": 36,
+     "matched": 21,
+     "precision": 0.5833333333333334,
+     "recall": 0.84,
+     "f1": 0.6885245901639344,
+     "total_count_error": 0.44,
+     "mape": 0.3095238095238095,
+     "class_accuracy": 0.9523809523809523
+    },
+    "night": {
+     "reference": 188,
+     "predicted": 216,
+     "matched": 181,
+     "precision": 0.8379629629629629,
+     "recall": 0.9627659574468085,
+     "f1": 0.8960396039603961,
+     "total_count_error": 0.14893617021276595,
+     "mape": 0.10717652717652718,
+     "class_accuracy": 0.9668508287292817
+    }
+   }
+  }
+ ],
+ "evaluation": {
+  "none": {
+   "all": {
+    "reference": 388,
+    "predicted": 420,
+    "matched": 368,
+    "precision": 0.8761904761904762,
+    "recall": 0.9484536082474226,
+    "f1": 0.9108910891089109,
+    "total_count_error": 0.08247422680412371,
+    "mape": 0.14306204923202015,
+    "class_accuracy": 0.9809782608695652
+   },
+   "sunny": {
+    "reference": 125,
+    "predicted": 122,
+    "matched": 111,
+    "precision": 0.9098360655737705,
+    "recall": 0.888,
+    "f1": 0.8987854251012146,
+    "total_count_error": -0.024,
+    "mape": 0.02753482972136223,
+    "class_accuracy": 0.990990990990991
+   },
+   "cloudy": {
+    "reference": 140,
+    "predicted": 155,
+    "matched": 137,
+    "precision": 0.8838709677419355,
+    "recall": 0.9785714285714285,
+    "f1": 0.9288135593220339,
+    "total_count_error": 0.10714285714285714,
+    "mape": 0.11571398985192088,
+    "class_accuracy": 0.9854014598540146
+   },
+   "rainy": {
+    "reference": 58,
+    "predicted": 75,
+    "matched": 56,
+    "precision": 0.7466666666666667,
+    "recall": 0.9655172413793104,
+    "f1": 0.8421052631578947,
+    "total_count_error": 0.29310344827586204,
+    "mape": 0.5175438596491228,
+    "class_accuracy": 0.9642857142857143
+   },
+   "night": {
+    "reference": 65,
+    "predicted": 68,
+    "matched": 64,
+    "precision": 0.9411764705882353,
+    "recall": 0.9846153846153847,
+    "f1": 0.9624060150375939,
+    "total_count_error": 0.046153846153846156,
+    "mape": 0.01875,
+    "class_accuracy": 0.96875
+   }
+  },
+  "chosen": {
+   "all": {
+    "reference": 388,
+    "predicted": 401,
+    "matched": 363,
+    "precision": 0.9052369077306733,
+    "recall": 0.9355670103092784,
+    "f1": 0.9201520912547528,
+    "total_count_error": 0.03350515463917526,
+    "mape": 0.12207077932434159,
+    "class_accuracy": 0.9807162534435262
+   },
+   "sunny": {
+    "reference": 125,
+    "predicted": 122,
+    "matched": 111,
+    "precision": 0.9098360655737705,
+    "recall": 0.888,
+    "f1": 0.8987854251012146,
+    "total_count_error": -0.024,
+    "mape": 0.02753482972136223,
+    "class_accuracy": 0.990990990990991
+   },
+   "cloudy": {
+    "reference": 140,
+    "predicted": 151,
+    "matched": 135,
+    "precision": 0.8940397350993378,
+    "recall": 0.9642857142857143,
+    "f1": 0.9278350515463918,
+    "total_count_error": 0.07857142857142857,
+    "mape": 0.10009837423630528,
+    "class_accuracy": 0.9851851851851852
+   },
+   "rainy": {
+    "reference": 58,
+    "predicted": 60,
+    "matched": 53,
+    "precision": 0.8833333333333333,
+    "recall": 0.9137931034482759,
+    "f1": 0.8983050847457628,
+    "total_count_error": 0.034482758620689655,
+    "mape": 0.4298245614035088,
+    "class_accuracy": 0.9622641509433962
+   },
+   "night": {
+    "reference": 65,
+    "predicted": 68,
+    "matched": 64,
+    "precision": 0.9411764705882353,
+    "recall": 0.9846153846153847,
+    "f1": 0.9624060150375939,
+    "total_count_error": 0.046153846153846156,
+    "mape": 0.01875,
+    "class_accuracy": 0.96875
+   }
+  }
+ },
+ "development_conditions": {
+  "sunny": 4,
+  "cloudy": 5,
+  "rainy": 5,
+  "night": 6
+ },
+ "evaluation_conditions": {
+  "sunny": 4,
+  "cloudy": 6,
+  "rainy": 4,
+  "night": 6
+ },
+ "protocol": "Why rain over-counts on UA-DETRAC, and the counting rule chosen against it.\n\nIn rain most extra crossings come from tracks that appear right at the counting line: a second box on\na vehicle that is already tracked, spray or a reflection, or a vehicle picked up again under a new ID.\nTwo remedies are compared on the saved ByteTrack tracks (tracks.csv; nothing is detected or tracked\nagain), replayed through Tracklets (optional) and the same LineCounter and DuplicateGuard as\ntraffic_cnn.cli with the counting rules chosen earlier (reports/counting-rules.json):\n- track stitching (traffic_cnn.tracklets.Tracklets): link a new ID to a recently lost track whose box,\n  moved on with its last velocity, overlaps the new box (IoU >= overlap) within max_gap frames;\n- a minimum approach (LineCounter min_approach): count a crossing only when the track was seen on the\n  side it came from for at least that many frames (tracks present from the first frame are exempt).\n\nSelection: best development F1 over all 20 development sequences (not only rain); ties to the variant\nwithout stitching and the shorter approach. The 20 evaluation sequences are scored once, overall and by\nweather. Motorcycles are left out as in tune_counting_rules.py (UA-DETRAC does not annotate them)."
+}

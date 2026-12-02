@@ -13,19 +13,24 @@ class LineCounter:
     the point between neighbouring frames larger than that fraction of the box height (the tracker
     moved the ID onto another vehicle); ``min_age`` counts a track only after it has been observed in
     that many frames (a crossing made while younger is counted when it matures, from its first side).
+    A third, ``min_approach``, counts a crossing only when the track was seen on the side it came from
+    for at least that many frames: a box that appears right at the line (a second box on a vehicle that
+    is already tracked, or spray and reflections in rain) is not counted. Tracks present from the first
+    frame the counter sees are exempt: at the start of a video nothing could have been seen approaching.
     """
     def __init__(self, a, b, margin=4, max_gap=30, start_fraction=0.5, away_fraction=0.25, confirm_frames=15,
-                 jump_fraction=None, min_age=1, start_crossings=True):
-        if not all(isfinite(v) for v in (*a,*b,margin,max_gap,start_fraction,away_fraction,confirm_frames,min_age)):
+                 jump_fraction=None, min_age=1, start_crossings=True, min_approach=0):
+        if not all(isfinite(v) for v in (*a,*b,margin,max_gap,start_fraction,away_fraction,confirm_frames,min_age,min_approach)):
             raise ValueError('Line and parameters must be finite')
         self.a, self.b = a, b
         self.length = hypot(b[0]-a[0], b[1]-a[1])
         if (self.length == 0 or margin < 0 or max_gap < 1 or start_fraction < 0 or away_fraction <= 0 or confirm_frames < 1
-                or min_age < 1 or (jump_fraction is not None and not jump_fraction > 0)):
+                or min_age < 1 or min_approach < 0 or (jump_fraction is not None and not jump_fraction > 0)):
             raise ValueError('Invalid line or parameters')
         self.margin, self.max_gap = margin, max_gap
         self.start_fraction, self.away_fraction, self.confirm_frames = start_fraction, away_fraction, confirm_frames
         self.jump_fraction, self.min_age, self.start_crossings = jump_fraction, min_age, start_crossings
+        self.min_approach, self.since, self.first_frame = min_approach, {}, None
         self.previous, self.counted, self.directions, self.started = {}, set(), {}, {}
         self.last, self.age = {}, {}
 
@@ -37,6 +42,10 @@ class LineCounter:
         last = self.last.get(identity)
         self.last[identity] = (point, frame)
         self.age[identity] = self.age.get(identity, 0)+1
+        if self.first_frame is None:
+            self.first_frame = frame
+        if identity not in self.since and side:
+            self.since[identity] = frame
         if (self.jump_fraction and size and last is not None and frame-last[1] <= 2
                 and hypot(point[0]-last[0][0], point[1]-last[0][1]) > self.jump_fraction*size):
             # The ID moved onto another vehicle: restart its side history from here instead of counting the jump.
@@ -67,8 +76,14 @@ class LineCounter:
             self.previous[identity] = (*old[:3], frame)  # keep the first side until the track is old enough
             return None
         self.previous[identity] = (point, distance, side, frame)
+        if old is None or side != old[2]:
+            approach = frame-self.since.get(identity, frame)
+            from_start = self.since.get(identity, frame)-self.first_frame < self.min_approach
+            self.since[identity] = frame  # first frame on the new side
         if old is None or identity in self.counted or side == old[2] or frame-old[3] > self.max_gap:
             return None
+        if approach < self.min_approach and not from_start:
+            return None  # appeared right at the line: not seen approaching it
         t = old[1]/(old[1]-distance)
         cross = tuple(old[0][i]+t*(point[i]-old[0][i]) for i in range(2))
         if not self._on_segment(cross):
@@ -107,6 +122,7 @@ class LineCounter:
         """Drop side states older than max_gap: they can no longer produce an event (bounded memory on live streams)."""
         for identity in [i for i,old in self.previous.items() if frame-old[3] > self.max_gap]:
             del self.previous[identity]
+            self.since.pop(identity, None)
         for identity in [i for i,started in self.started.items() if frame-started[0] > self.confirm_frames]:
             del self.started[identity]
         for identity in [i for i,(_,seen) in self.last.items() if frame-seen > self.max_gap]:
