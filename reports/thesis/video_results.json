@@ -1,6 +1,6 @@
 {
  "v1": {
-  "directory": "outputs/thesis-v1-v8s-long-nov",
+  "directory": "outputs/thesis-v1-v8s-long-dec",
   "summary": {
    "tracked_ids": 37,
    "frames": 538,
@@ -25,7 +25,7 @@
    },
    "heavy_vehicle_share": 0.1111111111111111,
    "flow_vehicles_per_hour": 1505.5762081784387,
-   "processing_fps": 11.622263391722612,
+   "processing_fps": 7.453179323172758,
    "line": [
     0.0,
     1296.0,
@@ -70,7 +70,8 @@
    "counting_rules": {
     "start_crossings": false,
     "jump_fraction": null,
-    "min_age": 10
+    "min_age": 10,
+    "min_approach": 12
    },
    "duplicate_guard": {
     "enabled": true,
@@ -104,12 +105,12 @@
       3839.0,
       1700.0
      ],
-     "crossings": 9,
+     "crossings": 8,
      "by_direction": {
       "negative_to_positive": 7,
-      "positive_to_negative": 2
+      "positive_to_negative": 1
      },
-     "flow_vehicles_per_hour": 1505.5762081784387
+     "flow_vehicles_per_hour": 1338.2899628252787
     }
    ],
    "calibration": {
@@ -363,14 +364,6 @@
     "window_kmh": 111.11
    },
    {
-    "track": "61",
-    "vehicle_class": "car",
-    "distance_m": 39.11701944167013,
-    "seconds": 0.92,
-    "two_line_kmh": 153.06659781523095,
-    "window_kmh": 147.06
-   },
-   {
     "track": "26",
     "vehicle_class": "bus",
     "distance_m": 38.176123231674545,
@@ -389,33 +382,33 @@
   ]
  },
  "v2": {
-  "directory": "outputs/thesis-v2-v8s-long-nov",
+  "directory": "outputs/thesis-v2-v8s-long-dec",
   "summary": {
    "tracked_ids": 1988,
    "frames": 1275,
    "duration_seconds": 42.542500000000004,
-   "crossings": 448,
+   "crossings": 433,
    "by_direction": {
-    "negative_to_positive": 448
+    "negative_to_positive": 433
    },
    "source_video": "/Users/macbook/Desktop/traffic-cnn/data/video/vehicles-2.mp4",
    "source_sha256": "f1fb78b80c67f9185c91f7ce280e42e2c923810646172b7cf2fe90ea998e0062",
    "mean_visible_tracked_vehicles": 58.80470588235294,
    "peak_visible_tracked_vehicles": 80,
    "by_class": {
-    "car": 414,
+    "car": 400,
     "bus": 5,
     "truck": 22,
-    "van": 7
+    "van": 6
    },
    "by_group": {
-    "light": 421,
+    "light": 406,
     "heavy": 27,
     "motorcycle": 0
    },
-   "heavy_vehicle_share": 0.060267857142857144,
-   "flow_vehicles_per_hour": 37910.324969148496,
-   "processing_fps": 15.368837329715245,
+   "heavy_vehicle_share": 0.06235565819861432,
+   "flow_vehicles_per_hour": 36641.006052770754,
+   "processing_fps": 8.808846844617303,
    "line": [
     380.0,
     860.0,
@@ -460,7 +453,8 @@
    "counting_rules": {
     "start_crossings": false,
     "jump_fraction": null,
-    "min_age": 10
+    "min_age": 10,
+    "min_approach": 12
    },
    "duplicate_guard": {
     "enabled": true,
@@ -479,11 +473,11 @@
       890.0,
       860.0
      ],
-     "crossings": 448,
+     "crossings": 433,
      "by_direction": {
-      "negative_to_positive": 448
+      "negative_to_positive": 433
      },
-     "flow_vehicles_per_hour": 37910.324969148496
+     "flow_vehicles_per_hour": 36641.006052770754
     }
    ],
    "calibration": {
@@ -580,9 +574,9 @@
    },
    "line_share_in_zone": 0.9504950495049505,
    "zone_flow": {
-    "crossings": 444,
-    "flow_vehicles_per_hour": 37571.839924781096,
-    "flow_per_lane_per_hour": 12523.946641593699,
+    "crossings": 432,
+    "flow_vehicles_per_hour": 36556.38479167891,
+    "flow_per_lane_per_hour": 12185.461597226304,
     "speed": {
      "count": 0,
      "time_mean_kmh": null,
@@ -606,12 +600,12 @@
     "end_seconds": "5.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "56",
-    "negative_to_positive": "56",
+    "crossings": "54",
+    "negative_to_positive": "54",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "50.14666666666667",
     "peak_visible_tracked_vehicles": "64",
-    "event_rate_per_hour": "40320.0",
+    "event_rate_per_hour": "38880.0",
     "frame_count": "150",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",
@@ -622,12 +616,12 @@
     "end_seconds": "10.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "62",
-    "negative_to_positive": "62",
+    "crossings": "57",
+    "negative_to_positive": "57",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "54.96666666666667",
     "peak_visible_tracked_vehicles": "64",
-    "event_rate_per_hour": "44640.0",
+    "event_rate_per_hour": "41040.0",
     "frame_count": "150",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",
@@ -638,12 +632,12 @@
     "end_seconds": "15.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "54",
-    "negative_to_positive": "54",
+    "crossings": "52",
+    "negative_to_positive": "52",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "59.29333333333334",
     "peak_visible_tracked_vehicles": "65",
-    "event_rate_per_hour": "38880.0",
+    "event_rate_per_hour": "37440.0",
     "frame_count": "150",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",
@@ -654,12 +648,12 @@
     "end_seconds": "20.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "57",
-    "negative_to_positive": "57",
+    "crossings": "56",
+    "negative_to_positive": "56",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "58.973333333333336",
     "peak_visible_tracked_vehicles": "68",
-    "event_rate_per_hour": "41040.0",
+    "event_rate_per_hour": "40320.0",
     "frame_count": "150",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",
@@ -670,12 +664,12 @@
     "end_seconds": "25.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "40",
-    "negative_to_positive": "40",
+    "crossings": "37",
+    "negative_to_positive": "37",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "64.85333333333334",
     "peak_visible_tracked_vehicles": "77",
-    "event_rate_per_hour": "28800.0",
+    "event_rate_per_hour": "26640.0",
     "frame_count": "150",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",
@@ -702,12 +696,12 @@
     "end_seconds": "35.0",
     "duration_seconds": "5.0",
     "complete": "True",
-    "crossings": "49",
-    "negative_to_positive": "49",
+    "crossings": "47",
+    "negative_to_positive": "47",
     "positive_to_negative": "0",
     "mean_visible_tracked_vehicles": "58.86577181208054",
     "peak_visible_tracked_vehicles": "69",
-    "event_rate_per_hour": "35280.0",
+    "event_rate_per_hour": "33840.0",
     "frame_count": "149",
     "mean_speed_kmh": "",
     "space_mean_speed_kmh": "",

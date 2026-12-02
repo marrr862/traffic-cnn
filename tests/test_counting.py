@@ -73,6 +73,41 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class ApproachTests(unittest.TestCase):
+    """min_approach: a crossing counts only after the track was seen approaching the line."""
+    def run_track(self, counter, identity, ys, start):
+        events = []
+        for i, y in enumerate(ys):
+            d = counter.update(identity, (50, y), start+i, size=20)
+            if d:
+                events.append(d)
+        return events
+
+    def test_track_born_at_the_line_is_not_counted(self):
+        c = LineCounter((0,50),(100,50),start_crossings=False,min_approach=12)
+        self.run_track(c, 'early', [10], 0)  # the counter has seen frame 0
+        self.assertEqual(self.run_track(c, 'late', [40, 44, 60, 64], 100), [])
+
+    def test_approaching_track_is_counted(self):
+        c = LineCounter((0,50),(100,50),start_crossings=False,min_approach=12)
+        self.run_track(c, 'early', [10], 0)
+        ys = [10+2*i for i in range(20)] + [60, 62]
+        self.assertEqual(self.run_track(c, 'car', ys, 100), ['negative_to_positive'])
+
+    def test_track_present_from_the_first_frame_is_exempt(self):
+        c = LineCounter((0,50),(100,50),start_crossings=False,min_approach=12)
+        self.assertEqual(self.run_track(c, 'car', [40, 44, 60, 64], 0), ['negative_to_positive'])
+
+    def test_off_by_default(self):
+        c = LineCounter((0,50),(100,50),start_crossings=False)
+        self.run_track(c, 'early', [10], 0)
+        self.assertEqual(self.run_track(c, 'late', [40, 44, 60, 64], 100), ['negative_to_positive'])
+
+    def test_negative_value_rejected(self):
+        with self.assertRaises(ValueError):
+            LineCounter((0,50),(100,50),min_approach=-1)
+
+
 class StartCrossingTests(unittest.TestCase):
     """Tracks first seen just past the line (line y=50, box height 40)."""
     def counter(self):
