@@ -5,8 +5,8 @@ import json
 RESULT_FILES = ('annotated.mp4','crossings.csv','tracks.csv','summary.json','frame_stats.csv','tracks_summary.csv','flow_windows.csv')
 TRACK_FIELDS = ['frame','time_seconds','track_id','raw_track_id','vehicle_class','confidence','x','y','box_width','box_height',
                 'world_x_m','world_y_m','speed_kmh']
-CROSSING_FIELDS = ['frame','time_seconds','track_id','vehicle_class','direction','speed_kmh']
-LINE_CROSSING_FIELDS = ['line_id','frame','time_seconds','track_id','vehicle_class','direction','speed_kmh']
+CROSSING_FIELDS = ['frame','time_seconds','track_id','vehicle_class','direction','speed_kmh','lane']
+LINE_CROSSING_FIELDS = ['line_id','frame','time_seconds','track_id','vehicle_class','direction','speed_kmh','lane']
 DUPLICATE_FIELDS = ['line_id','frame','time_seconds','track_id','duplicate_of','vehicle_class','direction']
 TRACK_SUMMARY_FIELDS = ['track_id','vehicle_class','first_frame','last_frame','observations','observed_duration_seconds','distance_pixels',
                         'mean_path_pixels_per_second','displacement_x_pixels','displacement_y_pixels','median_speed_kmh']

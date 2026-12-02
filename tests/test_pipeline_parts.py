@@ -5,7 +5,9 @@ import unittest
 from pathlib import Path
 
 from traffic_cnn import outputs
+from traffic_cnn.calibration import Calibration
 from traffic_cnn.lines import CountingLines
+from traffic_cnn.summary import lane_counts
 from traffic_cnn.tracks import TrackState
 
 RULES = dict(start_crossings=False, jump_fraction=None, min_age=1, min_approach=0)
@@ -62,6 +64,39 @@ class CountingLinesTests(unittest.TestCase):
         self.drive(lines, 1, [30, 40, 60, 70])
         lines.relabel({1: 'truck'})
         self.assertEqual(lines.events[0]['vehicle_class'], 'truck')
+
+
+    def test_lane_is_stored_on_every_line(self):
+        lines = CountingLines([0, 50, 100, 50], [[0, 80, 100, 80]], RULES)
+        for frame, y in enumerate([30, 40, 60, 70, 90]):
+            lines.update(1, (50, y), box_at(50, y), {1: box_at(50, y)}, frame, frame/25, 'car', None, True, lane=2)
+        self.assertEqual([e['lane'] for e in lines.line_events], [2, 2])
+        lines = CountingLines([0, 50, 100, 50], [], RULES)
+        self.drive(lines, 1, [30, 40, 60, 70])
+        self.assertEqual(lines.events[0]['lane'], '')
+
+
+class LaneTests(unittest.TestCase):
+    # Image square 0..400 maps to a road 12 m wide (X) and 40 m long (Y): 3 lanes of 4 m.
+    calibration = Calibration.from_rectangle([[0, 0], [400, 0], [400, 400], [0, 400]], 12, 40, lanes=3)
+
+    def test_lane_from_world_x(self):
+        self.assertEqual([self.calibration.lane_of((x, 200)) for x in (10, 130, 140, 390)], [1, 1, 2, 3])
+
+    def test_no_lane_outside_or_without_count(self):
+        self.assertIsNone(self.calibration.lane_of((500, 200)))
+        plain = Calibration.from_rectangle([[0, 0], [400, 0], [400, 400], [0, 400]], 12, 40)
+        self.assertIsNone(plain.lane_of((10, 200)))
+
+    def test_lane_counts(self):
+        events = [dict(lane=1, direction='a', vehicle_class='car'), dict(lane=1, direction='b', vehicle_class='truck'),
+                  dict(lane=3, direction='a', vehicle_class='car'), dict(lane='', direction='a', vehicle_class='car')]
+        result = lane_counts(events, 3, 3600)
+        self.assertEqual([r['crossings'] for r in result['lanes']], [2, 0, 1])
+        self.assertEqual(result['lanes'][0]['by_direction'], {'a': 1, 'b': 1})
+        self.assertEqual(result['lanes'][2]['flow_vehicles_per_hour'], 1)
+        self.assertEqual(result['without_lane'], 1)
+        self.assertIsNone(lane_counts(events, None, 3600))
 
 
 class TrackStateTests(unittest.TestCase):
