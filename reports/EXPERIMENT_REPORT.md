@@ -2,7 +2,7 @@
 
 Источник: [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset).
 Официальные train/val/test-dev; исходная разметка адаптирована к пяти классам транспорта.
-Съемка с дрона; результаты не доказывают качество на стационарной камере.
+Модели vehicle-road-* обучены ещё и на дорожных камерах MIO-TCD (configs/combined-road.yaml).
 
 ## Подготовленные данные
 
@@ -17,34 +17,47 @@
 
 ## Результаты
 
-| Эксперимент | Эпох в запуске | Инициализация | Тест precision | Тест recall | Тест mAP50 | Тест mAP50–95 | Время обучения, мин |
-|---|---:|---|---:|---:|---:|---:|---:|
-| vehicle-augmentation-control | 3 | local-checkpoint | 0.4669 | 0.3522 | 0.3385 | 0.1978 | 4.89 |
-| vehicle-augmentation-expanded | 3 | local-checkpoint | 0.4533 | 0.3518 | 0.3363 | 0.1972 | 5.77 |
-| vehicle-expanded-full | 3 | local-checkpoint | 0.4761 | 0.3580 | 0.3470 | 0.2050 | 17.99 |
-| vehicle-finetune-full | 10 | COCO-pretrained | 0.4607 | 0.3583 | 0.3441 | 0.2029 | 69.13 |
-| vehicle-finetune-pilot | 15 | COCO-pretrained | 0.2559 | 0.1942 | 0.1384 | 0.0686 | 8.84 |
-| vehicle-scratch-pilot | 15 | random | 0.4878 | 0.0378 | 0.0262 | 0.0087 | 7.79 |
+Test каждого запуска взят из его собственного набора данных: строки с разными данными напрямую не сравниваются.
 
-Веса vehicle-augmentation-control: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-augmentation-control/weights/best.pt`.
-Веса vehicle-augmentation-expanded: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-augmentation-expanded/weights/best.pt`.
-Веса vehicle-expanded-full: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-expanded-full/weights/best.pt`.
-Веса vehicle-finetune-full: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-finetune-full/weights/best.pt`.
-Веса vehicle-finetune-pilot: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-finetune-pilot/weights/best.pt`.
-Веса vehicle-scratch-pilot: `/Users/macbook/Downloads/FakeNewsNet-master/traffic-cnn/runs/experiments/vehicle-scratch-pilot/weights/best.pt`.
+| Эксперимент | Данные | Вход | Эпох в запуске | Начальные веса | Тест precision | Тест recall | Тест mAP50 | Тест mAP50–95 | Время обучения, мин |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|
+| vehicle-augmentation-control | augmentation-control | 640 | 3 | vehicle-finetune-full | 0.4669 | 0.3522 | 0.3385 | 0.1978 | 4.89 |
+| vehicle-augmentation-expanded | augmentation-expanded | 640 | 3 | vehicle-finetune-full | 0.4533 | 0.3518 | 0.3363 | 0.1972 | 5.77 |
+| vehicle-expanded-full | visdrone-expanded-full | 640 | 3 | vehicle-finetune-full | 0.4761 | 0.3580 | 0.3470 | 0.2050 | 17.99 |
+| vehicle-finetune-full | visdrone-vehicles | 640 | 10 | COCO (yolov8n) | 0.4607 | 0.3583 | 0.3441 | 0.2029 | 69.13 |
+| vehicle-finetune-pilot | visdrone-pilot | 416 | 15 | COCO (yolov8n) | 0.2559 | 0.1942 | 0.1384 | 0.0686 | 8.84 |
+| vehicle-hires-960 | visdrone-expanded-full | 960 | 15 | vehicle-expanded-full | 0.5594 | 0.4555 | 0.4594 | 0.2859 | 220.57 |
+| vehicle-road-combined | combined-road | 640 | 8 | vehicle-hires-960 | 0.5863 | 0.4577 | 0.4760 | 0.3228 | 241.27 |
+| vehicle-road-yolo11s | combined-road | 640 | 8 | COCO (yolo11s) | 0.6265 | 0.4988 | 0.5285 | 0.3631 | — |
+| vehicle-road-yolo26s | combined-road | 640 | 8 | COCO (yolo26s) | 0.6262 | 0.5198 | 0.5421 | 0.3716 | — |
+| vehicle-road-yolov8s-long | combined-road | 640 | 12 | vehicle-road-yolov8s | 0.6480 | 0.5286 | 0.5565 | 0.3845 | 977.46 |
+| vehicle-road-yolov8s | combined-road | 640 | 8 | COCO (yolov8s) | 0.6221 | 0.4991 | 0.5255 | 0.3610 | 611.36 |
+| vehicle-scratch-pilot | visdrone-pilot | 416 | 15 | случайные | 0.4878 | 0.0378 | 0.0262 | 0.0087 | 7.79 |
 
-Длительность основного запуска включает длительные перерывы. Это время завершения процесса, а не непрерывная вычислительная производительность; прямое сравнение с pilot некорректно.
+Веса каждого запуска: `runs/experiments/<эксперимент>/weights/best.pt`. Рекомендуемая модель: reports/recommended-model.json.
+
+Длительность запуска vehicle-finetune-full включает длительные перерывы. Это время завершения процесса, а не непрерывная вычислительная производительность; прямое сравнение с pilot некорректно.
 
 ## Предварительная проверка подсчета
 
 | Модель | Событий | Визуальный ориентир | Совпадений по интервалам | Непокрытых интервалов | Лишних событий |
 |---|---:|---:|---:|---:|---:|
+| final-hires-960 | 9 | 10 | 9 | 1 | 0 |
 | finetune-tracking-v2 | 10 | 10 | 9 | 1 | 1 |
 | finetune | 10 | 10 | 9 | 1 | 1 |
 | full-baseline | 10 | 10 | 9 | 1 | 1 |
 | full-continuity | 9 | 10 | 8 | 2 | 1 |
+| full-expanded-960 | 10 | 10 | 9 | 1 | 1 |
 | practical-flow | 10 | 10 | 9 | 1 | 1 |
 | scratch | 11 | 10 | 10 | 0 | 1 |
+| thesis-v1-v8s-long-nov | 9 | 10 | 9 | 1 | 0 |
+| thesis-v1-v8s-long | 10 | 10 | 10 | 0 | 0 |
+| thesis-v1-v8s | 10 | 10 | 10 | 0 | 0 |
+| vehicle-hires-960-960 | 9 | 10 | 9 | 1 | 0 |
+| vehicle-road-combined-640 | 8 | 10 | 8 | 2 | 0 |
+| vehicle-road-combined-960 | 9 | 10 | 9 | 1 | 0 |
+| vehicle-road-yolov8s-960 | 9 | 10 | 9 | 1 | 0 |
+| vehicle-road-yolov8s-long-960 | 10 | 10 | 10 | 0 | 0 |
 
 Ориентир размечен ассистентом по контактным листам до просмотра предсказаний и требует подтверждения человеком. Один короткий ролик не определяет общую точность подсчета. Временное сопоставление использует приблизительные интервалы и допуск 6 кадров. У исходной пилотной дообученной модели общий счет 10 совпадает с ориентиром, однако найдено одно непокрытое событие и одно событие вне интервалов; равенство общего счета скрывает компенсацию ошибок. Значения времени обработки записаны в условиях текущего запуска; для сравнения быстродействия нужен отдельный замер при одинаковой нагрузке.
 

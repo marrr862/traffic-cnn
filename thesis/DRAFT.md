@@ -1,17 +1,18 @@
 # Текст диплома
 
-Текущая версия (армянский): `DIPLOMA.docx`. Источник — `hy/*.md` (по одному файлу на главу), сборка:
+- `DIPLOM.docx` — вариант по образцу кафедры, с официальными формами. Сборка: `python scripts/build_thesis_example.py` (источники `hy/*.md` и `example/*.md`).
+- `DIPLOMA.docx` — полный вариант из шести глав. Сборка: `python scripts/build_thesis_hy.py` (источники `hy/*.md`).
 
 ```sh
 python -m pip install -e '.[thesis]'
-python scripts/thesis_figures_hy.py   # армянские рисунки в reports/thesis/
-python scripts/build_thesis_hy.py     # thesis/DIPLOMA.docx
+python scripts/thesis_figures_hy.py    # рисунки в reports/thesis/
+python scripts/build_thesis_example.py
+python scripts/build_thesis_hy.py
+python scripts/build_results_page.py   # docs/site/results.html
 ```
 
-После открытия в Word обновите оглавление (Word предложит обновить поля; иначе ПКМ по оглавлению → Обновить поле). Поля титульного листа (университет, кафедра, специальность, руководитель) заполняются вручную или в `TITLE` в `scripts/build_thesis_hy.py`.
+После открытия в Word обновите оглавление. Числа главы 5 взяты из `reports/*.json`.
 
-Числа в главе 5 взяты из `reports/*.json`, `reports/thesis/video_results.json` и `reports/counting-thesis-v1-v8s.json`.
+Защита: речь `DEFENSE_SPEECH_hy.md`, вопросы и ответы `DEFENSE_NOTES.md`, слайды `presentation/DEFENSE.pptx` (сборка `scripts/build_defense_hy.js`).
 
-Архив: `archive/DIPLOMA-ru-2026-10-10.docx` — русский черновик от 10 октября (источник `CHAPTERS.md`, `scripts/build_thesis.py`).
-
-Материалы выступления: `DEFENSE_NOTES.md`; презентация: `presentation/DEFENSE.pptx` (ещё не обновлена).
+Архив: `archive/`, русский черновик `CHAPTERS.md`.
