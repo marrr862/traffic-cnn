@@ -1,4 +1,4 @@
-"""Build a grounded report and publication-ready static comparison chart."""
+"""Build the report of all training runs (the recommended model is chosen by select_model.py) and publication-ready static comparison chart."""
 import json
 from pathlib import Path
 import matplotlib
@@ -6,27 +6,37 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1]
 
+def initial_weights(run):
+    """What the training started from: an earlier run, a COCO model or random weights."""
+    if run['initialization'] == 'random':
+        return 'случайные'
+    path=Path(run.get('initial_weights') or 'yolov8n.pt')
+    return f'COCO ({path.stem})' if path.name != 'best.pt' else path.parents[1].name
+
+
 def main():
     dataset=json.loads((ROOT/'reports/dataset.json').read_text())
     runs=[json.loads(p.read_text()) for p in sorted((ROOT/'reports').glob('vehicle-*.json'))]
     lines=['# Эксперименты обучения CNN на транспортном корпусе','',
            'Источник: [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset).',
            'Официальные train/val/test-dev; исходная разметка адаптирована к пяти классам транспорта.',
-           'Съемка с дрона; результаты не доказывают качество на стационарной камере.', '',
+           'Модели vehicle-road-* обучены ещё и на дорожных камерах MIO-TCD (configs/combined-road.yaml).', '',
            '## Подготовленные данные','', '| Выборка | Изображений | Рамок транспорта |', '|---|---:|---:|']
     for split,stats in dataset['splits'].items():
         lines.append(f"| {split} | {stats['images']} | {sum(stats['boxes_by_class'].values())} |")
     lines.extend(['',f"Для первого запуска использованы {dataset['pilot']['images']} тренировочных изображений (seed 42); val и test сохранены полностью.",
                   f"Исключено точных дубликатов: {len(dataset['duplicates_excluded'])}.", '', '## Результаты','',
-                  '| Эксперимент | Эпох в запуске | Инициализация | Тест precision | Тест recall | Тест mAP50 | Тест mAP50–95 | Время обучения, мин |',
-                  '|---|---:|---|---:|---:|---:|---:|---:|'])
+                  'Test каждого запуска взят из его собственного набора данных: строки с разными данными напрямую не сравниваются.','',
+                  '| Эксперимент | Данные | Вход | Эпох в запуске | Начальные веса | Тест precision | Тест recall | Тест mAP50 | Тест mAP50–95 | Время обучения, мин |',
+                  '|---|---|---:|---:|---|---:|---:|---:|---:|---:|'])
     for r in runs:
         m=r['test']
-        lines.append(f"| {r['name']} | {r.get('epochs_completed',r['epochs_requested'])} | {r['initialization']} | {m['metrics/precision(B)']:.4f} | {m['metrics/recall(B)']:.4f} | {m['metrics/mAP50(B)']:.4f} | {m['metrics/mAP50-95(B)']:.4f} | {(format(r['training_seconds']/60,'.2f') if r.get('training_seconds') is not None else '—')} |")
-    lines.extend(['']+[f"Веса {r['name']}: `{r['best_weights']}`." for r in runs]+[''])
+        lines.append(f"| {r['name']} | {Path(r['data']).stem} | {r['imgsz']} | {r.get('epochs_completed',r['epochs_requested'])} | {initial_weights(r)} | {m['metrics/precision(B)']:.4f} | {m['metrics/recall(B)']:.4f} | {m['metrics/mAP50(B)']:.4f} | {m['metrics/mAP50-95(B)']:.4f} | {(format(r['training_seconds']/60,'.2f') if r.get('training_seconds') is not None else '—')} |")
+    lines.extend(['','Веса каждого запуска: `runs/experiments/<эксперимент>/weights/best.pt`. Рекомендуемая модель: reports/recommended-model.json.',''])
     if any(r.get('elapsed_time_note') for r in runs):
-        lines.extend(['Длительность основного запуска включает длительные перерывы. Это время завершения процесса, а не непрерывная вычислительная производительность; прямое сравнение с pilot некорректно.',''])
+        lines.extend(['Длительность запуска vehicle-finetune-full включает длительные перерывы. Это время завершения процесса, а не непрерывная вычислительная производительность; прямое сравнение с pilot некорректно.',''])
     counting=[json.loads(p.read_text()) for p in sorted((ROOT/'reports').glob('counting-*.json'))]
+    counting=[c for c in counting if 'temporal_event_check' in c]  # counting-rules.json is another report
     if counting:
         lines.extend(['## Предварительная проверка подсчета','', '| Модель | Событий | Визуальный ориентир | Совпадений по интервалам | Непокрытых интервалов | Лишних событий |', '|---|---:|---:|---:|---:|---:|'])
         for c in counting:
@@ -54,7 +64,7 @@ def main():
         ax.set_xticks(x,[r['name'].replace('vehicle-','').replace('-','\n') for r in runs])
         ax.set_ylim(0,1)
         ax.set_ylabel('Average precision')
-        ax.set_title('VisDrone vehicle subset: held-out test evaluation')
+        ax.set_title('Test mAP of each run on its own data (not directly comparable)')
         for bars in ax.containers:
             ax.bar_label(bars,fmt='%.3f',padding=3,fontsize=9)
         ax.legend()
@@ -62,8 +72,6 @@ def main():
         fig.tight_layout()
         fig.savefig(ROOT/'reports/model-comparison.png',dpi=200)
         plt.close(fig)
-        recommended = max(runs,key=lambda r:r['validation']['metrics/mAP50-95(B)'])
-        (ROOT/'reports/recommended-model.json').write_text(json.dumps({'name':recommended['name'],'weights':recommended['best_weights'],'inference_imgsz':recommended.get('recommended_inference_imgsz',recommended['imgsz']),'selection':'Highest validation mAP50-95 among completed experiments; test metrics are not used for selection.'},indent=2))
 
 if __name__=='__main__':
     main()

@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import platform
+import sys
 from pathlib import Path
 from time import perf_counter
 import torch
@@ -10,6 +11,26 @@ import ultralytics
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
+
+class SessionLimit(Exception):
+    """Training paused before the time limit; last.pt can be continued with --resume."""
+
+
+def stop_before(hours, started):
+    """Callback that ends the session once the next epoch might not fit into the limit.
+
+    It raises right after an epoch's checkpoint is saved, so last.pt keeps the optimizer state. (Stopping
+    the trainer normally would strip that state, and the training could not be continued.)
+    """
+    ends = [started]
+
+    def after_save(trainer):
+        ends.append(perf_counter())
+        longest = max(b-a for a,b in zip(ends,ends[1:]))
+        if trainer.epoch+1 < trainer.epochs and not trainer.stop and ends[-1]-started+1.2*longest > hours*3600:
+            raise SessionLimit(f'Paused after epoch {trainer.epoch+1} of {trainer.epochs}; continue with --resume')
+    return after_save
+
 
 def run(args):
     if Path(args.name).name != args.name or not args.name:
@@ -27,12 +48,18 @@ def run(args):
     if weights and not Path(weights).is_file():
         raise ValueError('Initialization weights must exist locally')
     start = perf_counter()
+    hours = getattr(args,'max_hours',None)
+    if hours is not None and hours <= 0:
+        raise ValueError('--max-hours must be positive')
+    limit = lambda model: model.add_callback('on_model_save',stop_before(hours,start)) if hours else None
     if resume:
         # Continues the interrupted run with its own saved settings, from the epoch after last.pt.
         model = YOLO(str(last))
+        limit(model)
         model.train(resume=True)
     else:
         model = YOLO(weights or ('yolov8n.yaml' if args.scratch else 'yolov8n.pt'))
+        limit(model)
         model.train(data=str(data),epochs=args.epochs,imgsz=args.imgsz,batch=args.batch,
                     device=args.device,workers=getattr(args,'workers',0),seed=42,pretrained=not args.scratch,
                     project=str(ROOT/'runs/experiments'),name=args.name,exist_ok=False,
@@ -85,4 +112,9 @@ if __name__ == '__main__':
     parser.add_argument('--device',default='mps')
     parser.add_argument('--workers',type=int,default=0,help='Data loader workers (0 on the Mac; 4 or more on a CUDA machine)')
     parser.add_argument('--resume',action='store_true',help='Continue an interrupted experiment from its last.pt (give the same --name, --data and --weights)')
-    run(parser.parse_args())
+    parser.add_argument('--max-hours',type=float,help='Pause after an epoch when the next one might exceed this many hours (cloud sessions); exit code 3, continue with --resume')
+    try:
+        run(parser.parse_args())
+    except SessionLimit as pause:
+        print(pause,flush=True)
+        sys.exit(3)

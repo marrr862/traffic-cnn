@@ -31,7 +31,7 @@ def annotation_tool(summary, result_directory, template):
     annotation_path = result_directory/'manual-reference.json'
     key = f"manual-reference-{summary['source_sha256']}-{summary['line']}"
     if key not in st.session_state:
-        st.session_state[key] = json.loads(annotation_path.read_text()) if annotation_path.exists() else dict(template,events=[])
+        st.session_state[key] = json.loads(annotation_path.read_text(encoding='utf-8')) if annotation_path.exists() else dict(template,events=[])
     reference = st.session_state[key]
     st.caption('Դիտեք սկզբնական կադրերը և յուրաքանչյուր ֆիզիկական մեքենայի հատումը նշեք մեկ անգամ։ Մոդելի կանխատեսումներն այստեղ ցուցադրված չեն։ Պահպանումը չի հաստատում նշագրման անկախությունը կամ ճշտությունը։')
     maximum = summary['frames']-1
@@ -55,7 +55,7 @@ def annotation_tool(summary, result_directory, template):
             reference['events'].append({'id':uuid.uuid4().hex,'vehicle':vehicle,'class':category,'direction':direction,'frame_interval':[int(first),int(last)]})
             reference.update(reference_type='Manually entered by the user using original frames in the local application',annotation_status='user_entered_unverified')
             temporary = annotation_path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(reference,ensure_ascii=False,indent=2))
+            temporary.write_text(json.dumps(reference,ensure_ascii=False,indent=2),encoding='utf-8')
             temporary.replace(annotation_path)
             st.success('Իրադարձությունը պահպանված է տեղում։')
     if reference['events']:
@@ -63,7 +63,7 @@ def annotation_tool(summary, result_directory, template):
         selected_id = st.selectbox('Ջնջվող իրադարձություն',[e['id'] for e in reference['events']],format_func=lambda identity:next(e['vehicle']+': '+str(e['frame_interval']) for e in reference['events'] if e['id']==identity))
         if st.button('Ջնջել ընտրված իրադարձությունը'):
             reference['events'] = [e for e in reference['events'] if e['id'] != selected_id]
-            annotation_path.write_text(json.dumps(reference,ensure_ascii=False,indent=2))
+            annotation_path.write_text(json.dumps(reference,ensure_ascii=False,indent=2),encoding='utf-8')
             st.rerun()
     st.download_button('Ներբեռնել մուտքագրված նշագրումը',json.dumps(reference,ensure_ascii=False,indent=2).encode('utf-8'),file_name='manual-reference.json',mime='application/json')
     return reference

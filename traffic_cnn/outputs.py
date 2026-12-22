@@ -19,7 +19,7 @@ def prepare(out):
 
 
 def write_csv(path, fields, rows, ignore_extra=False):
-    with path.open('w',newline='') as handle:
+    with path.open('w',newline='',encoding='utf-8') as handle:
         table = csv.DictWriter(handle,fieldnames=fields,**({'extrasaction':'ignore'} if ignore_extra else {}))
         table.writeheader()
         table.writerows(rows)
@@ -28,14 +28,14 @@ def write_csv(path, fields, rows, ignore_extra=False):
 def write_progress(out, progress):
     """progress.json for the interface, replaced atomically."""
     temporary = out/'progress.tmp'
-    temporary.write_text(json.dumps(progress))
+    temporary.write_text(json.dumps(progress),encoding='utf-8')
     temporary.replace(out/'progress.json')
 
 
 class TrackTable:
     """tracks.csv, written row by row while the video is processed."""
     def __init__(self, path):
-        self.handle = path.open('w',newline='')
+        self.handle = path.open('w',newline='',encoding='utf-8')
         self.table = csv.DictWriter(self.handle,fieldnames=TRACK_FIELDS)
         self.table.writeheader()
 

@@ -217,7 +217,7 @@ def analyze(args):
                             video_codec=renderer.codec if renderer else None,interval=interval,tracking=tracking,
                             stopped_early=stop['requested'],rules=rules,calibration=calibration,speed=speed,voted=voted,
                             zone_observations=zone_observations))
-        (out/'summary.json').write_text(json.dumps(summary,indent=2))
+        (out/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
         outputs.write_progress(out,dict(frames=n,total_frames=n,crossings=len(lines.events),status='complete'))
         print(json.dumps(summary,indent=2))
     finally:

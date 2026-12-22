@@ -24,7 +24,7 @@ class CountingLines:
         lane = '' if lane is None else lane
         main_event = None
         for index,(counter,guard) in enumerate(zip(self.counters,self.guards)):
-            direction = counter.update(identity,point,frame,size=box[3]-box[1])
+            direction = counter.update(identity,point,frame,size=box[3]-box[1],t=t)
             if direction and self.guard_enabled:
                 original = guard.duplicate_of(identity,box,direction,frame,frame_boxes)
                 if original is not None:
