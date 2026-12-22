@@ -29,7 +29,7 @@ macOS-ում կարելի է պարզապես գործարկել `run_app.comman
 
 1. «Տեսանյութի վերլուծություն» ներդիրում ընտրել աղբյուրը՝ ցուցադրական տեսանյութ, սեփական ֆայլ (MP4, AVI, MOV, MKV) կամ ուղիղ հոսք (տեսախցիկի համար կամ URL).
 2. ընտրել մոդելը (լռելյայն՝ առաջարկվողը) և մուտքի չափը.
-3. «Հաշվման գծեր» բաժնում կադրի վրա երկու սեղմումով տեղադրել հիմնական գծի A և B կետերը, անհրաժեշտության դեպքում՝ լրացուցիչ գծեր.
+3. «Հաշվման գծեր» բաժնում կադրի վրա երկու սեղմումով տեղադրել հիմնական գծի A և B կետերը, անհրաժեշտության դեպքում՝ մեկ լրացուցիչ գիծ.
 4. «Տրամաչափում» բաժնում ընտրել տրամաչափման եղանակը. առանց տրամաչափման (միայն հաշվարկ), պատրաստի JSON ֆայլ կամ ձեռքով չորս կետ։ Ձեռքով եղանակի դեպքում կադրի վրա նշվում են ճանապարհի ուղղանկյան չորս անկյունները (հեռավոր ձախ, հեռավոր աջ, մոտ աջ, մոտ ձախ) և մուտքագրվում են դրա լայնությունը, երկարությունը մետրերով և գոտիների քանակը։ Չափերը կարելի է որոշել գծանշումից (օրինակ, ընդհատվող գծի պարբերությունը) կամ քարտեզից.
 5. ընտրել վստահության շեմը (լռելյայն 0,3), սարքը, հետագծման ռեժիմը և վերլուծության միջակայքը.
 6. սեղմել «Մշակել տեսանյութը» կոճակը։
@@ -48,7 +48,7 @@ macOS-ում կարելի է պարզապես գործարկել `run_app.comman
 
 Ուղղությունների անվանումները կախված են գծի կետերի հերթականությունից։ Հորիզոնական գծի համար, որը տեղադրված է ձախից աջ, «դեպի կադրի ստորին եզր» նշանակում է դեպի տեսախցիկ շարժվող մեքենաներ, եթե տեսախցիկը ուղղված է ճանապարհի երկայնքով։
 
-Եթե ծրագիրը ցույց է տալիս հավաստիության նախազգուշացում (օրինակ, մեդիան արագությունը գերազանցում է 160 կմ/ժ կամ ինտենսիվությունը գերազանցում է գոտու թողունակությունը), պետք է ստուգել տրամաչափման չափերը, գոտիների քանակը և արդյոք տեսանյութը արագացված չէ։ Արագացված տեսանյութի համար հրամանային տողում տրվում է `--time-scale` գործակիցը։
+Եթե ծրագիրը ցույց է տալիս հավաստիության նախազգուշացում (օրինակ, մեդիան արագությունը գերազանցում է 160 կմ/ժ կամ ինտենսիվությունը գերազանցում է գոտու թողունակությունը), պետք է ստուգել տրամաչափման չափերը, գոտիների քանակը և արդյոք տեսանյութը արագացված չէ։ Արագացված տեսանյութի համար արագացման գործակիցը տրվում է միջերեսի «Ժամանակի մասշտաբ» դաշտում կամ հրամանային տողի `--time-scale` պարամետրով։
 
 Կարճ տեսանյութի ինտենսիվությունը (մեքենա/ժամ) հաշվարկային մեծություն է և չի նշանակում, որ ամբողջ ժամվա ընթացքում հոսքը նույնն է։ Արժանահավատ ժամային ինտենսիվության համար անհրաժեշտ է առնվազն 15 րոպե դիտարկում։
 
@@ -101,17 +101,17 @@ python scripts/run_experiment.py --name my-camera \
 2. Երկու բաց աղբյուրներից պատրաստվել է հինգ դասի տրանսպորտային միջոցների կորպուս. VisDrone2019-DET (218 242 շրջանակ ուսուցման ընտրանքում) և MIO-TCD (30 000 պատկեր)։ Բոլոր փոխակերպումները ավտոմատացված են և վերարտադրելի, իսկ անորոշ դասի շրջանակները դիմակավորված են։
 3. Կատարվել է տասներկու վերարտադրելի ուսուցման փորձ։ Ցույց է տրվել, որ ուսուցման փոխանցումը սահմանափակ տվյալների պայմաններում անհրաժեշտ է (13,8% ընդդեմ 2,6% mAP50), մուտքի չափի մեծացումը 640-ից 960 պիքսել էապես բարելավում է փոքր օբյեկտների հայտնաբերումը (+11 կետ), իսկ թիրախային տիրույթի տվյալների ավելացումը վերացնում է տիրույթի տեղաշարժը (MIO-TCD-ում 15,1% → 83,7%)։ Ավելի մեծ YOLOv8s մոդելը և նրա ուսուցման երկարացումը ևս 12 դարաշրջանով բարելավել են արդյունքները երկու տիրույթներում. առաջարկվող vehicle-road-yolov8s-long մոդելը ունի 51,4% mAP50 VisDrone-ում և 90,2% MIO-TCD-ում։ Հավասար պայմաններում YOLO26s-ը գերազանցում է YOLOv8s-ին և YOLO11s-ին, սակայն ընտրության կանոնով առաջարկվող մոդելը չի փոխվել։
 4. Իրականացվել է հաշվման գծերի հատման կանոն հիստերեզիսով, նույն մեքենայի կրկնակի ID-ների զտիչով և հետագծի նվազագույն տևողությամբ, վեց հետագծման ալգորիթմների ընտրություն, LOS-ի հաշվարկ ըստ ուղղությունների՝ ծանր տրանսպորտի համարժեքով, արագության գնահատում սահող պատուհանով, խտության և LOS-ի հաշվարկ, q = k·v ստուգում և ֆիզիկական հավաստիության ավտոմատ ստուգում։ Մշակվել է սալիկային հայտնաբերման ռեժիմ, որը փոքր օբյեկտների համար բարձրացնում է mAP50-ը մինչև 6,7 կետով։
-5. Մշակվել է հայերեն միջերես, հրամանային տող, ուղիղ հոսքի (RTSP, HLS, YouTube) աջակցություն, արդյունքների արտահանում CSV/JSON ձևաչափերով և հաշվարկի ստուգման գործիք։ Ծրագիրը ծածկված է 94 ավտոմատ թեստով։
+5. Մշակվել է հայերեն միջերես, հրամանային տող, ուղիղ հոսքի (RTSP, HLS, YouTube) աջակցություն, արդյունքների արտահանում CSV/JSON ձևաչափերով և հաշվարկի ստուգման գործիք։ Ծրագիրը ծածկված է 116 ավտոմատ թեստով։
 6. UA-DETRAC-ի 40 թեստային տեսանյութից 20-ով ընտրվել են հաշվման կանոնները, իսկ մյուս 20-ում (28 885 կադր) ծրագիրը գտնում է հատումների 93,6%-ը, F1-ը 0,920 է, ընդհանուր քանակի սխալը՝ +3,4%, դասի ճշտությունը՝ 98%։ Անձրևի ժամանակ քանակի սխալը գծին մոտենալու կանոնով նվազել է +29,3%-ից մինչև +3,4%։ Վեց հետագծիչների F1-ը տարբերվում է 0,011-ից պակաս։ Մայրուղու տեսանյութում լռելյայն կանոններով հաշվվել է 10 մեքենայից 9-ը՝ առանց ավելորդների (բաց է թողնված տեսագրության սկզբից առաջ գիծը հատած բեռնատարը)։ Արագության երկու անկախ եղանակները համընկնում են միջինը 3%-ի սահմաններում։ Հավաստիության ստուգումը ավտոմատ կերպով հայտնաբերել է արագացված տեսանյութը, որում առանց ստուգման կստացվեր ֆիզիկապես անհնար ինտենսիվություն։
 
-Ստացված արդյունքները ունեն որոշակի սահմանափակումներ. հաշվարկի էտալոնը ստացվել է հրապարակված հետագծերից, արագության բացարձակ ճշտությունը չի ստուգվել անկախ չափիչով, իսկ գիշերային և վատ եղանակի պայմանները առանձին չեն գնահատվել։ Աշխատանքի զարգացման հիմնական ուղղություններն են.
+Ստացված արդյունքները ունեն որոշակի սահմանափակումներ. հաշվարկի էտալոնը ստացվել է հրապարակված հետագծերից, արագության բացարձակ ճշտությունը չի ստուգվել անկախ չափիչով, գիշերային և անձրևային պայմանները գնահատվել են միայն UA-DETRAC-ի 4–6 տեսանյութով յուրաքանչյուրի համար, իսկ ձյան և մառախուղի պայմանները չեն գնահատվել։ Գնահատման տեսանյութերն օգտագործվել են մեկից ավելի անգամ, ուստի հաշվարկի ճշտությունը պետք է հաստատվի նոր տեսանյութերով։ Աշխատանքի զարգացման հիմնական ուղղություններն են.
 
-- հաշվարկի առանձին գնահատումը գիշերային, անձրևային և խցանման տեսանյութերով.
+- հաշվարկի գնահատումը նոր, անկախ տեսանյութերով, այդ թվում՝ անձրևի, ձյան, մառախուղի և խցանման պայմաններում.
 - YOLO26s մոդելի երկարացված ուսուցումը ավելի մեծ հիշողությամբ համակարգչում.
 - արագության ստուգումը հայտնի արագություններով հավաքածուով (օրինակ, BrnoCompSpeed [20]) կամ ռադարի տվյալներով.
 - լրացուցիչ ուսուցումը Հայաստանի ճանապարհների տեսախցիկների պատկերներով.
 - մի քանի seed-ով կրկնված ուսուցում՝ արդյունքների վիճակագրական հուսալիությունը գնահատելու համար.
-- հաշվարկը ըստ առանձին երթևեկության գոտիների և շրջադարձերի.
+- ըստ երթևեկության գոտիների հաշվարկի ճշտության գնահատումը և շրջադարձերի հաշվարկը.
 - ավտոմատ տրամաչափում ճանապարհի գծանշումից։
 
 Մշակված ծրագիրը կարող է օգտագործվել երթևեկության ուսումնասիրությունների, ուսումնական նպատակների և ավելի մեծ ինտելեկտուալ տրանսպորտային համակարգերի նախատիպի համար։
@@ -198,41 +198,84 @@ python -m pytest tests
 ```
 python scripts/thesis_figures_hy.py
 python scripts/build_thesis_hy.py
+python scripts/build_thesis_example.py
 ```
 
 # Հավելված Բ. Հաշվման կանոնի ելակետային կոդը
 
-Ստորև բերված է `traffic_cnn/counting.py` մոդուլի հիմնական մեթոդը, որը որոշում է հետագծի կողմը հաշվման գծի նկատմամբ և գրանցում է հատումը (3.4 բաժին)։
+Ստորև բերված է `traffic_cnn/counting.py` մոդուլի երկու մեթոդ. `_tick`-ը հաշվի է առնում կադրերի միջև անցած ժամանակը, իսկ `update`-ը որոշում է հետագծի կողմը հաշվման գծի նկատմամբ, կիրառում է նվազագույն տևողությունների կանոնները և գրանցում է հատումը (3.4 բաժին)։
 
 ```
-def update(self, identity, point, frame, size=None):
+def _tick(self, frame, t):
+    """Advance the clock (in frames at REFERENCE_FPS, never slower than the real frames) to this frame."""
+    if self.clock_frame is not None and frame > self.clock_frame:
+        frames = frame-self.clock_frame
+        self.frame_weight = 1.0
+        if t is not None and self.clock_time is not None:
+            self.frame_weight = max(1.0, (t-self.clock_time)*REFERENCE_FPS/frames)
+        self.clock += frames*self.frame_weight
+    if self.clock_frame is None or frame > self.clock_frame:
+        self.clock_frame, self.clock_time = frame, t
+
+def update(self, identity, point, frame, size=None, t=None):
+    """Feed one observation (``t``: its time in seconds); returns the crossing direction or None."""
+    self._tick(frame, t)
     ax, ay = self.a
     dx, dy = self.b[0]-ax, self.b[1]-ay
     distance = (dx*(point[1]-ay)-dy*(point[0]-ax))/self.length
     side = 1 if distance > self.margin else -1 if distance < -self.margin else 0
-    if (identity not in self.previous and identity not in self.started
-            and identity not in self.counted and size
-            and abs(distance) <= self.start_fraction*size and self._on_segment(point)):
+    last = self.last.get(identity)
+    self.last[identity] = (point, frame)
+    self.age[identity] = self.age[identity]+self.frame_weight if identity in self.age else 1
+    if self.first_clock is None:
+        self.first_clock = self.clock
+    if identity not in self.since and side:
+        self.since[identity] = self.clock
+    if (self.jump_fraction and size and last is not None and frame-last[1] <= 2
+            and hypot(point[0]-last[0][0], point[1]-last[0][1]) > self.jump_fraction*size):
+        # The ID moved onto another vehicle: restart its side history from here instead of counting the jump.
+        self.started.pop(identity, None)
+        if side:
+            self.previous[identity] = (point, distance, side, frame)
+        else:
+            self.previous.pop(identity, None)
+        return None
+    if (self.start_crossings and identity not in self.previous and identity not in self.started and identity not in self.counted
+            and size and abs(distance) <= self.start_fraction*size and self._on_segment(point)):
         self.started[identity] = (frame, distance, point, size)
     if not side:
+        # Inside the hysteresis band: keep the last side but refresh its time, so a slow or queued
+        # vehicle that lingers at the line for longer than max_gap is still counted when it leaves.
+        old = self.previous.get(identity)
+        if old is not None:
+            self.previous[identity] = (*old[:3], frame)
         return None
-    if identity in self.started:
+    young = self.age[identity] < self.min_age
+    if identity in self.started and not young:
         direction = self._started_crossing(identity, distance, side, frame)
         if direction:
             self.previous[identity] = (point, distance, side, frame)
             return direction
     old = self.previous.get(identity)
-    self.previous[identity] = (point, distance, side, frame)
-    if (old is None or identity in self.counted or side == old[2]
-            or frame-old[3] > self.max_gap):
+    if young and old is not None:
+        self.previous[identity] = (*old[:3], frame)  # keep the first side until the track is old enough
         return None
+    self.previous[identity] = (point, distance, side, frame)
+    if old is None or side != old[2]:
+        since = self.since.get(identity, self.clock)
+        approach = self.clock-since
+        from_start = since-self.first_clock < self.min_approach
+        self.since[identity] = self.clock  # first seen on the new side
+    if old is None or identity in self.counted or side == old[2] or frame-old[3] > self.max_gap:
+        return None
+    if approach < self.min_approach and not from_start:
+        return None  # appeared right at the line: not seen approaching it
     t = old[1]/(old[1]-distance)
     cross = tuple(old[0][i]+t*(point[i]-old[0][i]) for i in range(2))
     if not self._on_segment(cross):
         return None
     self.started.pop(identity, None)
-    return self._count(identity,
-        'negative_to_positive' if side == 1 else 'positive_to_negative')
+    return self._count(identity, 'negative_to_positive' if side == 1 else 'positive_to_negative')
 ```
 
 Արագության գնահատիչի հիմնական մեթոդը (`traffic_cnn/calibration.py`, 3.6 բաժին).
@@ -245,7 +288,7 @@ def update(self, identity, point, frame, t=None):
     world = self.calibration.to_world(point)[0]
     track = self.points.setdefault(identity, deque())
     if track and t - track[-1][0] > self.window:
-        track.clear()
+        track.clear()  # long gap: restart rather than average across it
     track.append((t, world))
     while track and t - track[0][0] > self.window:
         track.popleft()
