@@ -173,9 +173,9 @@ footer a { color: var(--marking); }
     </div>
     <div class="counter">
       <div><span class="num">90,2<small>%</small></span><span><span lang="hy">mAP50 ճանապարհային տեսախցիկներում (MIO-TCD)</span><span lang="en">mAP50 on road cameras (MIO-TCD)</span></span></div>
-      <div><span class="num">0,920</span><span><span lang="hy">հաշվարկի F1 UA-DETRAC-ի 20 անկախ տեսանյութում</span><span lang="en">counting F1 on 20 unseen UA-DETRAC videos</span></span></div>
+      <div><span class="num">0,920</span><span><span lang="hy">հաշվարկի F1 UA-DETRAC-ի 20 տեսանյութում, որոնք ուսուցման մեջ չեն օգտագործվել</span><span lang="en">counting F1 on 20 UA-DETRAC videos not used in training</span></span></div>
       <div><span class="num">+3,4<small>%</small></span><span><span lang="hy">քանակի սխալ (անձրևին՝ +29% → +3%)</span><span lang="en">count error (in rain +29% → +3%)</span></span></div>
-      <div><span class="num">3,0<small>%</small></span><span><span lang="hy">արագության երկու անկախ եղանակների տարբերություն</span><span lang="en">gap between two independent speed methods</span></span></div>
+      <div><span class="num">3,0<small>%</small></span><span><span lang="hy">արագության երկու եղանակների տարբերություն (նույն տրամաչափմամբ)</span><span lang="en">gap between two speed methods (same calibration)</span></span></div>
     </div>
   </div>
 </header>
@@ -253,7 +253,7 @@ footer a { color: var(--marking); }
           <img src="img/detrac.jpg" width="960" height="540" alt="UA-DETRAC test scene with detected cars crossing the counting line" loading="lazy">
           <div class="body">
             <span class="num">F1 0,920</span>
-            <h3><span lang="hy">UA-DETRAC՝ 40 անկախ տեսանյութ</span><span lang="en">UA-DETRAC: 40 unseen videos</span></h3>
+            <h3><span lang="hy">UA-DETRAC՝ 40 տեսանյութ ուսուցումից դուրս</span><span lang="en">UA-DETRAC: 40 videos kept out of training</span></h3>
             <p><span lang="hy">20 տեսանյութով ընտրվել են հաշվման կանոնները, մյուս 20-ում (28 885 կադր) ծրագիրը գտնում է հատումների 93,6%-ը, քանակի սխալը +3,4% է։ Անձրևի ժամանակ գծի մոտ հայտնված կեղծ հետագծերը նոր կանոնով չեն հաշվվում (+29% → +3%)։</span><span lang="en">Counting rules were chosen on 20 videos; on the other 20 (28,885 frames) the tool finds 93.6% of crossings with a +3.4% count error. A new rule stops counting tracks that appear right at the line in rain (+29% → +3%).</span></p>
           </div>
         </article>
@@ -302,7 +302,7 @@ footer a { color: var(--marking); }
           <li><span lang="hy">CSV և JSON արտահանում, հոսքը ըստ միջակայքերի</span><span lang="en">CSV and JSON export, flow per interval</span></li>
           <li><span lang="hy">Հաշվարկի ստուգում էտալոնային նշագրմամբ</span><span lang="en">Counting check against a reference annotation</span></li>
           <li><span lang="hy">Վեց հետագծիչ՝ ByteTrack, BoT-SORT, OC-SORT, Deep OC-SORT, TrackTrack</span><span lang="en">Six trackers: ByteTrack, BoT-SORT, OC-SORT, Deep OC-SORT, TrackTrack</span></li>
-          <li><span lang="hy">94 ավտոմատ թեստ</span><span lang="en">94 automated tests</span></li>
+          <li><span lang="hy">116 ավտոմատ թեստ</span><span lang="en">116 automated tests</span></li>
         </ul>
       </div>
     </div>
@@ -334,7 +334,7 @@ streamlit run app.py   <span class="c"># http://127.0.0.1:8501</span></pre>
         <h2><span lang="hy">Ինչ դեռ ստուգված չէ</span><span lang="en">What is not yet proven</span></h2>
       </div>
       <ul class="limits">
-        <li><span lang="hy">Բոլոր տեսանյութերը ցերեկային են. գիշերը և վատ եղանակին ճշտությունը չի գնահատվել</span><span lang="en">All clips are daytime; night and bad weather are untested</span></li>
+        <li><span lang="hy">Գիշերը և անձրևը ստուգվել են միայն 4–6 տեսանյութով յուրաքանչյուրը, ձյունը և մառախուղը չեն ստուգվել։ Գնահատման տեսանյութերն օգտագործվել են մեկից ավելի անգամ, ուստի արդյունքը պետք է հաստատվի նոր տեսանյութերով</span><span lang="en">Night and rain were checked on only 4–6 videos each; snow and fog are untested. The evaluation videos were used more than once, so the result needs confirming on new footage</span></li>
         <li><span lang="hy">UA-DETRAC-ի էտալոնը ստացված է հրապարակված հետագծերից, մոտոցիկլները նշագրված չեն</span><span lang="en">The UA-DETRAC reference comes from published trajectories, and motorcycles are not annotated</span></li>
         <li><span lang="hy">Արագությունը չի համեմատվել ռադարի հետ</span><span lang="en">Speed is not compared against a radar</span></li>
         <li><span lang="hy">van-ը հաճախ շփոթվում է car-ի հետ, իսկ եվրոպական բեռնատարները երբեմն նշվում են որպես ավտոբուս (ծանր տրանսպորտի ընդհանուր քանակը ճիշտ է)</span><span lang="en">Vans are often labelled as cars, and European box trucks sometimes as buses (the heavy-vehicle total stays correct)</span></li>
