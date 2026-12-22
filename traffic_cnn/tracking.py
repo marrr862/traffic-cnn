@@ -14,7 +14,7 @@ def tracker_settings(name, high, low):
     import ultralytics
     if name not in TRACKERS:
         raise ValueError(f'Unknown tracker {name}; choose one of {", ".join(TRACKERS)}')
-    settings = yaml.safe_load((Path(ultralytics.__file__).parent/'cfg/trackers'/f"{name.removesuffix('-reid')}.yaml").read_text())
+    settings = yaml.safe_load((Path(ultralytics.__file__).parent/'cfg/trackers'/f"{name.removesuffix('-reid')}.yaml").read_text(encoding='utf-8'))
     settings.update(track_high_thresh=high,track_low_thresh=low,new_track_thresh=high,track_buffer=30)
     if 'gmc_method' in settings:
         settings['gmc_method'] = 'none'
@@ -26,10 +26,10 @@ def tracker_settings(name, high, low):
 def write_tracker_config(path, name, high, low):
     """The tracker YAML used for this run (also kept with the results)."""
     if name == 'bytetrack':
-        path.write_text(f'tracker_type: bytetrack\ntrack_high_thresh: {high}\ntrack_low_thresh: {low}\nnew_track_thresh: {high}\ntrack_buffer: 30\nmatch_thresh: 0.8\nfuse_score: true\n')
+        path.write_text(f'tracker_type: bytetrack\ntrack_high_thresh: {high}\ntrack_low_thresh: {low}\nnew_track_thresh: {high}\ntrack_buffer: 30\nmatch_thresh: 0.8\nfuse_score: true\n',encoding='utf-8')
     else:
         import yaml
-        path.write_text(yaml.safe_dump(tracker_settings(name,high,low),sort_keys=False))
+        path.write_text(yaml.safe_dump(tracker_settings(name,high,low),sort_keys=False),encoding='utf-8')
 
 
 class FrameTracker:

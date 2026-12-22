@@ -1,4 +1,5 @@
 import unittest
+import unittest.mock
 
 import numpy as np
 
@@ -25,6 +26,31 @@ class TilingTest(unittest.TestCase):
         self.assertEqual(kept_classes.tolist(), [0, 2])
         kept, _, _ = merge(boxes, scores, classes, iou=0.5, ios=0.8, agnostic=False)
         self.assertEqual(len(kept), 3)  # class-wise: the van duplicate survives
+
+    def test_tiled_mode_uses_the_chosen_tracker(self):
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from traffic_cnn.tracking import FrameTracker, write_tracker_config
+        expected = {'bytetrack': 'BYTETracker', 'botsort': 'BOTSORT', 'ocsort': 'OCSORT', 'fasttrack': 'FASTTracker', 'tracktrack': 'TRACKTRACK'}
+        frame = np.zeros((100, 200, 3), np.uint8)
+        detections = (np.array([[20, 20, 60, 50]], np.float32), np.array([0.9], np.float32), np.array([0]))
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder)/'tracker.yaml'
+            def build(name):
+                write_tracker_config(config, name, 0.3, 0.1)
+                return FrameTracker(SimpleNamespace(names={0: 'car'}), config, [0], 0.1, True, 0.5, 'cpu', 640, tile=640)
+            for name, kind in expected.items():
+                with self.subTest(name), unittest.mock.patch('traffic_cnn.tiling.predict_tiled', return_value=detections):
+                    tracker = build(name)
+                    self.assertEqual(type(tracker.tiled.tracker).__name__, kind)
+                    for _ in range(4):
+                        result = tracker.track(frame)
+                    self.assertEqual(len(result.boxes), 1)
+                    self.assertIsNotNone(result.boxes.id)
+            for name in ('botsort-reid', 'deepocsort'):
+                with self.subTest(name), self.assertRaises(ValueError):
+                    build(name)
 
 
 if __name__ == '__main__':

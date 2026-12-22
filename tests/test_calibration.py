@@ -1,4 +1,7 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 import numpy as np
 from traffic_cnn.calibration import Calibration, SpeedEstimator, homography, point_in_polygon, speed_statistics
 from traffic_cnn.traffic_state import density, level_of_service, fundamental_check, directional_los
@@ -108,6 +111,19 @@ class TrafficStateTests(unittest.TestCase):
         self.assertAlmostEqual(windows[0]['space_mean_speed_kmh'], 80)
         self.assertIsNone(windows[1]['mean_speed_kmh'])
         self.assertEqual(windows[1]['mean_density_per_km'], 4)
+
+    def test_swapped_corners_rejected(self):
+        far_left, far_right, near_right, near_left = QUAD
+        with self.assertRaisesRegex(ValueError, 'wrong order'):
+            Calibration.from_rectangle([far_left, far_right, near_left, near_right], 25, 250)
+
+    def test_incomplete_file_is_a_value_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'calibration.json'
+            for data in ({'width_m': 5}, {'image_points': QUAD, 'width_m': 5}, {'image_points': None, 'width_m': 5, 'length_m': 5}, []):
+                path.write_text(json.dumps(data), encoding='utf-8')
+                with self.subTest(data=data), self.assertRaises(ValueError):
+                    Calibration.load(path)
 
 
 if __name__ == '__main__':

@@ -69,6 +69,38 @@ class GuardTests(unittest.TestCase):
         c.update(1,(20,30),0,size=40)
         self.assertEqual(c.update(1,(20,75),1,size=40),'negative_to_positive')
 
+    def approach(self, fps, seconds, timed=True, start=60.0):
+        # A vehicle first seen `seconds` before the line, long after the start of the source.
+        counter = LineCounter((0, 300), (1000, 300), min_age=10, min_approach=12, start_crossings=False)
+        time = lambda t: t if timed else None
+        counter.update('other', (5, 5), 0, 50, t=time(0.0))
+        counter.update('other', (5, 5), int(start*fps)-1, 50, t=time(start-1/fps))
+        return sum(counter.update(1, (500, 300-200*(1-i/fps/seconds)+.01), int(start*fps)+i, 60, t=time(start+i/fps)) is not None
+                   for i in range(int(2*seconds*fps)+1))
+
+    def test_slow_stream_keeps_the_time_thresholds(self):
+        for fps in (3, 5, 8, 10, 15):
+            with self.subTest(fps=fps):
+                self.assertEqual(self.approach(fps, 1.5), 1)  # seen approaching for 1.5 s
+                self.assertEqual(self.approach(fps, 0.2), 0)  # appeared right at the line
+        self.assertEqual(self.approach(5, 1.5, timed=False), 0)  # frames alone lost this vehicle
+
+    def test_counting_lines_pass_the_time_on(self):
+        from traffic_cnn.lines import CountingLines
+        lines = CountingLines([0, 300, 1000, 300], [], dict(min_age=10, min_approach=12, start_crossings=False))
+        lines.update('other', (5, 5), (0, 0, 10, 5), {}, 299, 59.8, 'car', None, False)
+        for i in range(16):  # 5 frames per second, 1.5 s before the line
+            y = 300-200*(1-i/7.5)+.01
+            lines.update(1, (500, y), (470, y-60, 530, y), {}, 300+i, 60+i/5, 'car', None, False)
+        self.assertEqual(len(lines.events), 1)
+
+    def test_times_change_nothing_at_25_fps_and_above(self):
+        for fps in (25, 29.97, 30, 50):
+            for frames in range(8, 18):
+                with self.subTest(fps=fps, frames=frames):
+                    self.assertEqual(self.approach(fps, frames/fps), self.approach(fps, frames/fps, timed=False))
+
+
 if __name__ == '__main__':
     unittest.main()
 

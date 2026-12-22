@@ -79,6 +79,6 @@ def browser_playable(out):
     temporary.replace(video)
     summary_path = out/'summary.json'
     if summary_path.is_file():
-        summary = json.loads(summary_path.read_text())
+        summary = json.loads(summary_path.read_text(encoding='utf-8'))
         summary['video_codec'] = 'avc1'
-        summary_path.write_text(json.dumps(summary,indent=2))
+        summary_path.write_text(json.dumps(summary,indent=2),encoding='utf-8')

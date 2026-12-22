@@ -1,4 +1,5 @@
 """Moving a project must preserve source identity and nested UI results."""
+import ast
 import json
 from pathlib import Path
 import tempfile
@@ -29,3 +30,15 @@ class PortabilityTests(unittest.TestCase):
             main(root)
             self.assertEqual(json.loads(path.read_text()),first)
             self.assertEqual(json.loads((root/'reports/vehicle-full.json').read_text())['original_project_root'],str(old))
+
+    def test_text_files_are_read_and_written_as_utf8(self):
+        # Windows defaults to a legacy code page, which cannot store the Armenian texts.
+        root = Path(__file__).resolve().parents[1]
+        for path in [root/'app.py', *(root/'traffic_cnn').glob('*.py')]:
+            for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+                if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                    continue
+                text_open = (node.func.attr == 'open' and node.args and isinstance(node.args[0], ast.Constant)
+                             and node.args[0].value in ('r', 'w', 'a'))
+                if node.func.attr in ('read_text', 'write_text') or text_open:
+                    self.assertIn('encoding', [k.arg for k in node.keywords], f'{path.name}:{node.lineno}')

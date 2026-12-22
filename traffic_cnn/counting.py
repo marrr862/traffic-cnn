@@ -1,5 +1,7 @@
 from math import hypot, isfinite
 
+REFERENCE_FPS = 25  # frame rate at which min_age and min_approach were chosen (UA-DETRAC)
+
 class LineCounter:
     """Finite counting segment with hysteresis; one event per track ID.
 
@@ -17,6 +19,11 @@ class LineCounter:
     for at least that many frames: a box that appears right at the line (a second box on a vehicle that
     is already tracked, or spray and reflections in rain) is not counted. Tracks present from the first
     frame the counter sees are exempt: at the start of a video nothing could have been seen approaching.
+
+    ``min_age`` and ``min_approach`` are frames at REFERENCE_FPS. When observation times are passed to
+    ``update`` and frames come more slowly (a live stream processed at a few frames per second, a low-rate or
+    accelerated video), each frame counts for the reference frames it spans, so 12 frames stay about 0.5 s.
+    At REFERENCE_FPS and above, or without times, plain frames are counted.
     """
     def __init__(self, a, b, margin=4, max_gap=30, start_fraction=0.5, away_fraction=0.25, confirm_frames=15,
                  jump_fraction=None, min_age=1, start_crossings=True, min_approach=0):
@@ -30,22 +37,36 @@ class LineCounter:
         self.margin, self.max_gap = margin, max_gap
         self.start_fraction, self.away_fraction, self.confirm_frames = start_fraction, away_fraction, confirm_frames
         self.jump_fraction, self.min_age, self.start_crossings = jump_fraction, min_age, start_crossings
-        self.min_approach, self.since, self.first_frame = min_approach, {}, None
+        self.min_approach, self.since, self.first_clock = min_approach, {}, None
         self.previous, self.counted, self.directions, self.started = {}, set(), {}, {}
         self.last, self.age = {}, {}
+        self.clock, self.clock_frame, self.clock_time, self.frame_weight = 0.0, None, None, 1.0
 
-    def update(self, identity, point, frame, size=None):
+    def _tick(self, frame, t):
+        """Advance the clock (in frames at REFERENCE_FPS, never slower than the real frames) to this frame."""
+        if self.clock_frame is not None and frame > self.clock_frame:
+            frames = frame-self.clock_frame
+            self.frame_weight = 1.0
+            if t is not None and self.clock_time is not None:
+                self.frame_weight = max(1.0, (t-self.clock_time)*REFERENCE_FPS/frames)
+            self.clock += frames*self.frame_weight
+        if self.clock_frame is None or frame > self.clock_frame:
+            self.clock_frame, self.clock_time = frame, t
+
+    def update(self, identity, point, frame, size=None, t=None):
+        """Feed one observation (``t``: its time in seconds); returns the crossing direction or None."""
+        self._tick(frame, t)
         ax, ay = self.a
         dx, dy = self.b[0]-ax, self.b[1]-ay
         distance = (dx*(point[1]-ay)-dy*(point[0]-ax))/self.length
         side = 1 if distance > self.margin else -1 if distance < -self.margin else 0
         last = self.last.get(identity)
         self.last[identity] = (point, frame)
-        self.age[identity] = self.age.get(identity, 0)+1
-        if self.first_frame is None:
-            self.first_frame = frame
+        self.age[identity] = self.age[identity]+self.frame_weight if identity in self.age else 1
+        if self.first_clock is None:
+            self.first_clock = self.clock
         if identity not in self.since and side:
-            self.since[identity] = frame
+            self.since[identity] = self.clock
         if (self.jump_fraction and size and last is not None and frame-last[1] <= 2
                 and hypot(point[0]-last[0][0], point[1]-last[0][1]) > self.jump_fraction*size):
             # The ID moved onto another vehicle: restart its side history from here instead of counting the jump.
@@ -77,9 +98,10 @@ class LineCounter:
             return None
         self.previous[identity] = (point, distance, side, frame)
         if old is None or side != old[2]:
-            approach = frame-self.since.get(identity, frame)
-            from_start = self.since.get(identity, frame)-self.first_frame < self.min_approach
-            self.since[identity] = frame  # first frame on the new side
+            since = self.since.get(identity, self.clock)
+            approach = self.clock-since
+            from_start = since-self.first_clock < self.min_approach
+            self.since[identity] = self.clock  # first seen on the new side
         if old is None or identity in self.counted or side == old[2] or frame-old[3] > self.max_gap:
             return None
         if approach < self.min_approach and not from_start:

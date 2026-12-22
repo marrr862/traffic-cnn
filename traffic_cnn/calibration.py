@@ -38,6 +38,15 @@ def polygon_area(points):
     return 0.5 * abs(np.dot(p[:, 0], np.roll(p[:, 1], 1)) - np.dot(p[:, 1], np.roll(p[:, 0], 1)))
 
 
+def is_convex(points):
+    """True when the points, in this order, outline a convex quadrilateral (its sides do not cross)."""
+    p = np.asarray(points, float)
+    edges = np.roll(p, -1, axis=0) - p
+    following = np.roll(edges, -1, axis=0)
+    turns = edges[:, 0]*following[:, 1] - edges[:, 1]*following[:, 0]
+    return bool((turns > 0).all() or (turns < 0).all())
+
+
 class Calibration:
     """Image-to-road mapping. World X runs across the road, Y along it (metres)."""
 
@@ -46,6 +55,12 @@ class Calibration:
         self.world_points = [list(map(float, p)) for p in world_points]
         if len(self.image_points) != 4:
             raise ValueError('Exactly four image points are required')
+        if not (np.isfinite(self.image_points).all() and np.isfinite(self.world_points).all()):
+            raise ValueError('Calibration points must be finite')
+        for points in (self.image_points, self.world_points):
+            if len(points) == 4 and not is_convex(points):
+                raise ValueError('Calibration points are in the wrong order or do not form a road rectangle: '
+                                 'give far left, far right, near right, near left')
         self.matrix = homography(self.image_points, self.world_points)
         self.inverse = np.linalg.inv(self.matrix)
         if lanes is not None and (int(lanes) != lanes or lanes < 1):
@@ -67,8 +82,12 @@ class Calibration:
 
     @classmethod
     def load(cls, path):
-        data = json.loads(Path(path).read_text())
-        return cls.from_dict(data)
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+        try:
+            return cls.from_dict(data)
+        except (AttributeError, KeyError, TypeError) as exc:
+            raise ValueError(f'Invalid calibration file {path}: image_points and either world_points or width_m and length_m '
+                             f'are required ({type(exc).__name__}: {exc})') from exc
 
     @classmethod
     def from_dict(cls, data):

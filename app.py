@@ -120,7 +120,7 @@ def render_running_job(running):
         progress = {}
         if progress_path.exists():
             try:
-                progress = json.loads(progress_path.read_text())
+                progress = json.loads(progress_path.read_text(encoding='utf-8'))
             except ValueError:
                 progress = {}
         if progress.get('live'):
@@ -145,7 +145,7 @@ def render_running_job(running):
             if (job/'results/summary.json').exists():
                 st.session_state['result_directory'] = str(job/'results')
             else:
-                st.session_state['job_error'] = (job/'analysis.log').read_text(errors='replace')[-6000:] if (job/'analysis.log').exists() else 'Մշակման գործընթացը չի գտնվել։'
+                st.session_state['job_error'] = (job/'analysis.log').read_text(encoding='utf-8',errors='replace')[-6000:] if (job/'analysis.log').exists() else 'Մշակման գործընթացը չի գտնվել։'
             st.rerun(scope='app')
 
     st.info('Մշակումն ընթացքի մեջ է. էջը թարմացվում է ավտոմատ։')
@@ -154,7 +154,7 @@ def render_running_job(running):
 
 with video_tab:
     st.write('Բեռնեք հաստատուն կադրային հաճախականությամբ տեսանյութ։ Մեքենաները հաշվվում են ընտրված հատվածը հատելիս, արագությունն ու խտությունը՝ տրամաչափված ճանապարհային գոտում։')
-    completed = [json.loads(p.read_text()) for p in sorted((ROOT/'reports').glob('vehicle-*.json'))]
+    completed = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'reports').glob('vehicle-*.json'))]
     for r in completed:
         # Reports may store weights relative to the project root (portable copies) or with an old absolute path.
         weights_path = Path(r['best_weights'])
@@ -163,7 +163,7 @@ with video_tab:
         elif not weights_path.is_file() and (ROOT/'runs/experiments'/r['name']/'weights/best.pt').is_file():
             r['best_weights'] = str(ROOT/'runs/experiments'/r['name']/'weights/best.pt')
     recommended_path = ROOT/'reports/recommended-model.json'
-    recommended_name = json.loads(recommended_path.read_text()).get('name') if recommended_path.exists() else None
+    recommended_name = json.loads(recommended_path.read_text(encoding='utf-8')).get('name') if recommended_path.exists() else None
     # The recommended model (chosen on road-camera tests) comes first; the rest by validation mAP50-95.
     completed.sort(key=lambda r:(r['name'] != recommended_name,-r['validation']['metrics/mAP50-95(B)']))
     model_labels = {relative(r['best_weights']): (('CNN զրոյից' if r['initialization'] == 'random' else 'CNN՝ լրացուցիչ ուսուցմամբ') + ' · ' + r['name'] + (' · առաջարկվող' if r['name'] == recommended_name else ''))
@@ -255,7 +255,7 @@ with video_tab:
             default = PRESETS.get(demos[demo_name]) if source_kind == 'Ցուցադրական տեսանյութ' else None
             if names:
                 chosen = st.selectbox('Տրամաչափման ֆայլ',names,index=names.index(default) if default in names else 0)
-                calibration_data = json.loads((ROOT/chosen).read_text())
+                calibration_data = json.loads((ROOT/chosen).read_text(encoding='utf-8'))
                 st.caption(calibration_data.get('source',''))
             else:
                 st.info('configs պանակում տրամաչափման ֆայլեր չկան։')
@@ -271,7 +271,9 @@ with video_tab:
             try:
                 calibration_object = Calibration.from_dict(calibration_data)
             except (ValueError,KeyError,TypeError) as exc:
-                st.error(f'Տրամաչափումը սխալ է՝ {exc}')
+                reason = ('կետերի հերթականությունը սխալ է. նշեք հեռավոր ձախ, հեռավոր աջ, մոտ աջ, մոտ ձախ անկյունները'
+                          if 'wrong order' in str(exc) else exc)
+                st.error(f'Տրամաչափումը սխալ է՝ {reason}')
                 calibration_data, calibration_object = None, None
 
         configured_line = [int(st.session_state[k]) for k in ('ax','ay','bx','by')]
@@ -347,7 +349,7 @@ with video_tab:
     examples = []
     if selected and not live_mode:
         for p in (ROOT/'outputs').glob('demo-*/summary.json'):
-            saved = json.loads(p.read_text())
+            saved = json.loads(p.read_text(encoding='utf-8'))
             saved_mode = saved.get('tracking',{}).get('mode','baseline')
             if saved['weights'] == str(ROOT/selected) and saved.get('source_video',str(demo)) == str(demo) and saved_mode == mode:
                 examples.append(p.parent)
@@ -383,10 +385,10 @@ with video_tab:
         if extra_line is not None:
             command += ['--extra-line',*map(str,extra_line)]
         if calibration_data is not None:
-            (job/'calibration.json').write_text(json.dumps(calibration_data,ensure_ascii=False,indent=2))
+            (job/'calibration.json').write_text(json.dumps(calibration_data,ensure_ascii=False,indent=2),encoding='utf-8')
             command += ['--calibration',str(job/'calibration.json')]
         command.append('--baseline-tracking' if mode == 'baseline' else '--continuity-tracking')
-        log_handle = (job/'analysis.log').open('w')
+        log_handle = (job/'analysis.log').open('w',encoding='utf-8')
         process = subprocess.Popen(command,cwd=ROOT,stdout=log_handle,stderr=subprocess.STDOUT,text=True)
         st.session_state['running_job'] = dict(dir=str(job),pid=process.pid,live=live_mode,started=time.time())
         PROCESSES[process.pid] = process
@@ -396,7 +398,7 @@ with video_tab:
         st.code(st.session_state.pop('job_error'))
     if 'result_directory' in st.session_state and (Path(st.session_state['result_directory'])/'summary.json').exists():
         result_dir = Path(st.session_state['result_directory'])
-        report = json.loads((result_dir/'summary.json').read_text())
+        report = json.loads((result_dir/'summary.json').read_text(encoding='utf-8'))
         st.divider()
         st.header('Արդյունքներ')
         st.caption(f"Տեսանյութ՝ {Path(report.get('source_video','video')).name} · մոդել՝ {Path(report['weights']).parent.parent.name} · մուտք {report.get('imgsz','—')} px · շեմ {report['confidence']:.2f} · տևողություն {report['duration_seconds']:.2f} վ")
@@ -505,7 +507,7 @@ with video_tab:
         if result_dir.name.startswith('demo-'):
             check_file = ROOT/f"reports/counting-{result_dir.name.removeprefix('demo-')}.json"
             if check_file.exists():
-                check = json.loads(check_file.read_text())['temporal_event_check']
+                check = json.loads(check_file.read_text(encoding='utf-8'))['temporal_event_check']
                 st.info(f"Նախնական ստուգում տեսողական միջակայքերով՝ {check['matched_events']} համընկնում, {len(check['unmatched_reference_events'])} բաց թողնված, {len(check['unmatched_predicted_events'])} ավելորդ իրադարձություն։")
         st.warning('ID-ի փոխարկումը կարող է հանգեցնել կրկնակի հաշվարկի։ Ժամային ինտենսիվությունը կարճ տեսանյութի վերահաշվարկ է։ Արագության ճշտությունը կախված է տրամաչափումից՝ չափերի սխալը համամասնորեն փոխում է արագությունը։')
 
@@ -515,7 +517,7 @@ with evaluation_tab:
     result_paths = sorted((ROOT/'outputs').glob('**/summary.json'),key=lambda p:p.stat().st_mtime,reverse=True)
     if result_paths:
         chosen_result = st.selectbox('Ստուգվող արդյունք',result_paths,format_func=lambda p:str(p.parent.relative_to(ROOT)))
-        checking_summary = json.loads(chosen_result.read_text())
+        checking_summary = json.loads(chosen_result.read_text(encoding='utf-8'))
         template = dict(source_sha256=checking_summary['source_sha256'],fps=checking_summary['source_fps'],line=checking_summary['line'],
                         annotation_status='unverified',reference_type='Describe who annotated the original video and how',
                         point_convention='Bottom-center of vehicle box; zero-based frame indices',events=[],
@@ -529,7 +531,7 @@ with evaluation_tab:
         tolerance = st.number_input('Համընկնման թույլատրելի շեղում, կադր',0,100,6)
         if reference_kind == 'Նախնական օրինակ' or annotation is not None or manual_reference is not None:
             try:
-                reference = manual_reference if manual_reference is not None else json.loads(annotation.getvalue()) if annotation is not None else json.loads((ROOT/'reports/video-reference.json').read_text())
+                reference = manual_reference if manual_reference is not None else json.loads(annotation.getvalue()) if annotation is not None else json.loads((ROOT/'reports/video-reference.json').read_text(encoding='utf-8'))
                 if not isinstance(reference,dict):
                     raise ValueError('JSON նշագրումը պետք է լինի օբյեկտ։')
                 if not reference.get('events'):
@@ -571,12 +573,12 @@ with experiment_tab:
         st.caption('Լավագույն էպոխը և մոդելն ընտրվում են validation-ով. test-ը չի մասնակցում ընտրությանը։')
     resolution_file = ROOT/'reports/resolution-comparison.json'
     if resolution_file.exists():
-        resolution = json.loads(resolution_file.read_text())
+        resolution = json.loads(resolution_file.read_text(encoding='utf-8'))
         st.subheader('CNN մուտքի չափի ազդեցությունը')
         st.dataframe([{'Մուտք, px':int(size),'Val mAP50-95, %':100*result['validation']['metrics']['metrics/mAP50-95(B)'],'Test mAP50, %':100*result['test']['metrics']['metrics/mAP50(B)'],'Test mAP50-95, %':100*result['test']['metrics']['metrics/mAP50-95(B)']} for size,result in resolution['sizes'].items()],hide_index=True)
     external_file = ROOT/'reports/detrac-external-comparison.json'
     if external_file.exists():
-        external = json.loads(external_file.read_text())
+        external = json.loads(external_file.read_text(encoding='utf-8'))
         if 'rows' in external:
             st.subheader('Արտաքին ստուգում՝ UA-DETRAC')
             st.dataframe([{'Տեսանյութ':r['sequence'],'Մոդել':r['model'],'Մուտք, px':r['imgsz'],'Էտալոն':r['reference'],'Գտնված':r['predicted'],'Բաց թողնված':r['missed'],'Ավելորդ':r['extra'],'F1, %':None if r['event_f1'] is None else 100*r['event_f1'],'AP50, %':100*r['vehicle_AP50'],'AP50–95, %':100*r['vehicle_AP50_95']} for r in external['rows']],hide_index=True)
@@ -588,13 +590,13 @@ with experiment_tab:
                 st.dataframe(pd.DataFrame(r['test_by_class']).T)
     for log in sorted((ROOT/'reports').glob('train-*.log')):
         with st.expander(log.name):
-            text = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',log.read_text(errors='replace')).replace('\r','\n')
+            text = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',log.read_text(encoding='utf-8',errors='replace')).replace('\r','\n')
             st.code('\n'.join(text.splitlines()[-12:]))
 
 with data_tab:
     dataset = ROOT/'reports/dataset.json'
     if dataset.exists():
-        report = json.loads(dataset.read_text())
+        report = json.loads(dataset.read_text(encoding='utf-8'))
         st.write('VisDrone2019-DET · տրանսպորտի հինգ դաս')
         st.json(report['splits'])
         st.write('Սահմանափակումներ՝',report['limitations'])

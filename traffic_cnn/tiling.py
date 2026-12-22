@@ -118,13 +118,20 @@ def predict_tiled(model, frame, tile=640, overlap=0.2, imgsz=960, full_frame=Tru
 
 
 class TiledTracker:
-    """Tiled detection followed by the same ByteTrack used by model.track(); returns an Ultralytics Results object."""
+    """Tiled detection followed by the tracker named in the YAML; returns an Ultralytics Results object.
+
+    Trackers that take appearance features from the detector are refused: boxes merged from several tiles
+    have no common feature map. TrackTrack runs without its extra NMS-suppressed detections.
+    """
 
     def __init__(self, model, tracker_yaml, tile=640, overlap=0.2, imgsz=960, full_frame=True):
-        from ultralytics.trackers.byte_tracker import BYTETracker
+        from ultralytics.trackers.track import TRACKER_MAP
         from ultralytics.utils import YAML, IterableSimpleNamespace
         self.model = model
-        self.tracker = BYTETracker(IterableSimpleNamespace(**YAML.load(str(tracker_yaml))))
+        settings = IterableSimpleNamespace(**YAML.load(str(tracker_yaml)))
+        if getattr(settings, 'with_reid', False):
+            raise ValueError('Tiled detection does not support trackers with appearance features (botsort-reid, deepocsort)')
+        self.tracker = TRACKER_MAP[settings.tracker_type](args=settings)
         self.tile, self.overlap, self.imgsz, self.full_frame = tile, overlap, imgsz, full_frame
 
     def track(self, frame, classes=None, conf=0.1, iou=0.5, agnostic=True, device=None):
