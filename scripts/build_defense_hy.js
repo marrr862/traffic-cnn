@@ -225,7 +225,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
     'Սալիկային ռեժիմ փոքր մեքենաների համար (VisDrone 52,2%)',
     'CSV/JSON, ջերմային քարտեզ, հետագծեր, LOS ըստ ուղղությունների',
     'Հաշվարկի ստուգման գործիք էտալոնային նշագրմամբ',
-    '116 ավտոմատ թեստ (GitHub Actions)',
+    '118 ավտոմատ թեստ (GitHub Actions)',
   ]), { x: 7.0, y: 1.6, w: 5.7, h: 5.0, fontSize: 17, paraSpaceAfter: 10, valign: 'top' });
   notes(s, 9);
 }
@@ -362,7 +362,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   card(s, 6.75, 1.55, 5.95, 5.1, COL.asphalt);
   text(s, 'Հետագա աշխատանք', { x: 7.05, y: 1.75, w: 5.4, h: 0.45, fontSize: 19, bold: true, color: COL.marking });
   text(s, bullets([
-    'YOLO26s-ի երկարացված ուսուցում ավելի մեծ հիշողությամբ',
+    'YOLO26s-ի և YOLO26m-ի ուսուցում GPU-ով',
     'Արագության ստուգում BrnoCompSpeed հավաքածուով',
     'Անձրևի կանոնի ստուգում նոր տեսանյութերով',
     'Արտահանում Core ML և ONNX ձևաչափերով',
@@ -378,7 +378,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
     'Ամբողջական և վերարտադրելի համակարգ՝ տվյալներից մինչև ինտենսիվություն, արագություն, խտություն և LOS',
     '90,2% mAP50 ճանապարհային տեսախցիկներում (MIO-TCD), 51,4%՝ VisDrone-ում',
     'Չտեսած UA-DETRAC տեսանյութերում՝ 94% գտնված հատումներ, F1 0,920, քանակի սխալ +3%',
-    '116 ավտոմատ թեստ, կոդը և մոդելները՝ GitHub-ում',
+    '118 ավտոմատ թեստ, կոդը և մոդելները՝ GitHub-ում',
   ].forEach((r, i) => {
     badge(s, 0.7, 1.75 + i * 1.05, String(i + 1));
     text(s, r, { x: 1.55, y: 1.7 + i * 1.05, w: 10.9, h: 0.75, fontSize: 18, color: COL.white, valign: 'middle' });
