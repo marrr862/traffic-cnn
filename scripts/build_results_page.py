@@ -216,7 +216,7 @@ def page(sections, standalone):
 <div class="top"><div class="brand">TRAFFIC<span>·</span>CNN</div><a href="index.html">← Նախագծի էջ</a></div>
 <div class="eyebrow">Ավարտական աշխատանք · արդյունքներ</div>
 <h1>Երթևեկության հոսքի վերլուծության ծրագրային միջոցի մշակում՝ փաթույթային նեյրոնային ցանցերի կիրառմամբ</h1>
-<p>Ղազարյան Մարիամ Սարգիսի · գիտական ղեկավար՝ Խաչատրյան Տիգրան Բագրատի, տ.գ.թ., ավագ դասախոս · ՀԱՊՀ, 2026։ Էջի աղյուսակները և նկարները վերցված են ատենախոսության 5-րդ գլխից։</p>
+<p>Ղազարյան Մարիամ Սարգիսի · գիտական ղեկավար՝ Խաչատրյան Տիգրան Բագրատի, տ.գ.թ., ավագ դասախոս · ՀԱՊՀ, 2027։ Էջի աղյուսակները և նկարները վերցված են ատենախոսության 5-րդ գլխից։</p>
 <div class="stats">{stats}</div>
 </div></header>
 <div class="wrap layout">
@@ -226,7 +226,7 @@ def page(sections, standalone):
 {''.join(body)}
 </main>
 </div>
-<footer><div class="wrap"><span>Ղազարյան Մարիամ Սարգիսի · Երևան 2026</span>
+<footer><div class="wrap"><span>Ղազարյան Մարիամ Սարգիսի · Երևան 2027</span>
 <a href="https://github.com/marrr862/traffic-cnn" target="_blank" rel="noopener">github.com/marrr862/traffic-cnn</a></div></footer>
 """
 
