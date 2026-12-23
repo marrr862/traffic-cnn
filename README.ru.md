@@ -47,7 +47,7 @@ traffic-cnn analyze --video data/video/vehicles.mp4 \
 
 ## Модели
 
-Рекомендуется **vehicle-road-yolov8s-long**, выбрана по наибольшему val mAP50–95 (47,2%).
+Рекомендуется **vehicle-road-yolov8s-long**, выбрана по наибольшему val mAP50–95 (47,2%) среди 12 основных обучений.
 
 | Модель | VisDrone, mAP50 (960) | MIO-TCD, mAP50 (640) |
 |---|---:|---:|
@@ -56,7 +56,9 @@ traffic-cnn analyze --video data/video/vehicles.mp4 \
 | vehicle-road-yolov8s | 48,0% | 86,8% |
 | **vehicle-road-yolov8s-long** | **51,4%** | **90,2%** |
 
-Все 12 обучений: [reports/EXPERIMENT_REPORT.md](reports/EXPERIMENT_REPORT.md). YOLOv8s, YOLO11s и YOLO26s: [reports/MODEL_COMPARISON.md](reports/MODEL_COMPARISON.md).
+Обученная позже YOLO26m точнее на картинках (val 52,1%), но считает не лучше (F1 0,913 против 0,920) и медленнее, поэтому рекомендуемая модель не изменена: [DETRAC_MODELS](reports/DETRAC_MODELS.md).
+
+Все 12 основных обучений: [reports/EXPERIMENT_REPORT.md](reports/EXPERIMENT_REPORT.md). YOLOv8s, YOLO11s и YOLO26s: [reports/MODEL_COMPARISON.md](reports/MODEL_COMPARISON.md).
 
 ## Проверка подсчёта
 

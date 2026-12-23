@@ -1,0 +1,110 @@
+{
+  "name": "vehicle-road-yolo26m",
+  "initialization": "local-checkpoint",
+  "initial_weights": "/kaggle/working/yolo26m.pt",
+  "optimizer_requested": "AdamW",
+  "lr0_requested": 0.001,
+  "data": "/kaggle/working/combined-road.yaml",
+  "epochs_completed": 20,
+  "epochs_requested": 20,
+  "imgsz": 640,
+  "batch": 16,
+  "device": "0",
+  "seed": 42,
+  "training_seconds": 29122.115410411,
+  "best_weights": "/kaggle/working/traffic-cnn/runs/experiments/vehicle-road-yolo26m/weights/best.pt",
+  "validation": {
+    "metrics/precision(B)": 0.7707476964532028,
+    "metrics/recall(B)": 0.6596755250852551,
+    "metrics/mAP50(B)": 0.7133418287528372,
+    "metrics/mAP50-95(B)": 0.5208641104161792,
+    "fitness": 0.5208641104161792
+  },
+  "validation_by_class": {
+    "car": {
+      "precision": 0.8644826520440111,
+      "recall": 0.8691485963729283,
+      "mAP50": 0.9036004336217409,
+      "mAP50_95": 0.6615450038503913
+    },
+    "van": {
+      "precision": 0.6425375814020899,
+      "recall": 0.523528387734901,
+      "mAP50": 0.5672951161052231,
+      "mAP50_95": 0.4184275548985791
+    },
+    "truck": {
+      "precision": 0.7896867068180956,
+      "recall": 0.6285909712722298,
+      "mAP50": 0.6997490409005995,
+      "mAP50_95": 0.5346521914070197
+    },
+    "bus": {
+      "precision": 0.8630877916757155,
+      "recall": 0.8088445078459344,
+      "mAP50": 0.8581383375061344,
+      "mAP50_95": 0.7430279421412732
+    },
+    "motorcycle": {
+      "precision": 0.693943750326102,
+      "recall": 0.4682651622002821,
+      "mAP50": 0.5379262156304881,
+      "mAP50_95": 0.24666785978363256
+    }
+  },
+  "test": {
+    "metrics/precision(B)": 0.6907011856749257,
+    "metrics/recall(B)": 0.5889023613208809,
+    "metrics/mAP50(B)": 0.6252494071109338,
+    "metrics/mAP50-95(B)": 0.4351841066928863,
+    "fitness": 0.4351841066928863
+  },
+  "test_by_class": {
+    "car": {
+      "precision": 0.8396587347881656,
+      "recall": 0.8487759865385659,
+      "mAP50": 0.8797779962846414,
+      "mAP50_95": 0.621844809663014
+    },
+    "van": {
+      "precision": 0.5331707193568594,
+      "recall": 0.483650683387518,
+      "mAP50": 0.4989415169514021,
+      "mAP50_95": 0.35367288921214934
+    },
+    "truck": {
+      "precision": 0.6728636344724249,
+      "recall": 0.6100292112950341,
+      "mAP50": 0.6495618262012335,
+      "mAP50_95": 0.47450767651904957
+    },
+    "bus": {
+      "precision": 0.8250631556632322,
+      "recall": 0.6384096024006002,
+      "mAP50": 0.7175582396268267,
+      "mAP50_95": 0.5652881483958085
+    },
+    "motorcycle": {
+      "precision": 0.5827496840939461,
+      "recall": 0.36364632298268645,
+      "mAP50": 0.3804074564905654,
+      "mAP50_95": 0.16060700967441016
+    }
+  },
+  "test_speed_ms": {
+    "preprocess": 0.2594016330338949,
+    "inference": 20.56282463001566,
+    "loss": 0.0005129098514223369,
+    "postprocess": 0.7549008051427597
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "ultralytics": "8.4.174"
+  },
+  "resumed": false,
+  "training_time_note": null,
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "mps_determinism_note": "Some scatter/index operations are nondeterministic even with seed=42.",
+  "training_directory": "/kaggle/working/traffic-cnn/runs/experiments/vehicle-road-yolo26m"
+}

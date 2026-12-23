@@ -1,0 +1,110 @@
+{
+  "name": "vehicle-road-yolo26s-long",
+  "initialization": "local-checkpoint",
+  "initial_weights": "/Users/macbook/Desktop/traffic-cnn/runs/experiments/vehicle-road-yolo26s/weights/best.pt",
+  "optimizer_requested": "AdamW",
+  "lr0_requested": 0.0005,
+  "data": "/Users/macbook/Desktop/traffic-cnn/configs/combined-road.yaml",
+  "epochs_completed": 12,
+  "epochs_requested": 12,
+  "imgsz": 640,
+  "batch": 8,
+  "device": "mps",
+  "seed": 42,
+  "training_seconds": 72695.54250958306,
+  "best_weights": "/Users/macbook/Desktop/traffic-cnn/runs/experiments/vehicle-road-yolo26s-long/weights/best.pt",
+  "validation": {
+    "metrics/precision(B)": 0.7337124721669744,
+    "metrics/recall(B)": 0.6155170698190234,
+    "metrics/mAP50(B)": 0.6613858846120382,
+    "metrics/mAP50-95(B)": 0.4790779382270694,
+    "fitness": 0.4790779382270694
+  },
+  "validation_by_class": {
+    "car": {
+      "precision": 0.8214222359795741,
+      "recall": 0.8550945806863754,
+      "mAP50": 0.8830361958748141,
+      "mAP50_95": 0.634107069647784
+    },
+    "van": {
+      "precision": 0.6114321422902103,
+      "recall": 0.4513201320132013,
+      "mAP50": 0.501072967263145,
+      "mAP50_95": 0.3611792916114044
+    },
+    "truck": {
+      "precision": 0.7435026538531474,
+      "recall": 0.5971272229822161,
+      "mAP50": 0.6518526986512823,
+      "mAP50_95": 0.49609890529037476
+    },
+    "bus": {
+      "precision": 0.8685936167691759,
+      "recall": 0.7817403708987162,
+      "mAP50": 0.8267585151108543,
+      "mAP50_95": 0.7123685057841382
+    },
+    "motorcycle": {
+      "precision": 0.6236117119427645,
+      "recall": 0.3923030425146081,
+      "mAP50": 0.44420904616009516,
+      "mAP50_95": 0.19163591880164585
+    }
+  },
+  "test": {
+    "metrics/precision(B)": 0.6390339984979091,
+    "metrics/recall(B)": 0.5403445987118759,
+    "metrics/mAP50(B)": 0.5644404317281949,
+    "metrics/mAP50-95(B)": 0.3897779786488146,
+    "fitness": 0.3897779786488146
+  },
+  "test_by_class": {
+    "car": {
+      "precision": 0.8217293014779822,
+      "recall": 0.8138558685700845,
+      "mAP50": 0.8508885784812239,
+      "mAP50_95": 0.5925415953705164
+    },
+    "van": {
+      "precision": 0.4587344538681431,
+      "recall": 0.4242241639047906,
+      "mAP50": 0.41179354250299116,
+      "mAP50_95": 0.2833331630754885
+    },
+    "truck": {
+      "precision": 0.5967544249870171,
+      "recall": 0.5611002921129503,
+      "mAP50": 0.576268157770963,
+      "mAP50_95": 0.4236563261946421
+    },
+    "bus": {
+      "precision": 0.7631534007569899,
+      "recall": 0.6107486352570989,
+      "mAP50": 0.6704663079172951,
+      "mAP50_95": 0.5222489460238254
+    },
+    "motorcycle": {
+      "precision": 0.5547984113994129,
+      "recall": 0.29179403371445495,
+      "mAP50": 0.3127855719685012,
+      "mAP50_95": 0.1271098625796006
+    }
+  },
+  "test_speed_ms": {
+    "preprocess": 0.2121363977239456,
+    "inference": 0.9117711216745155,
+    "loss": 0.00013275721525674995,
+    "postprocess": 12.276197412811332
+  },
+  "versions": {
+    "python": "3.10.20",
+    "torch": "2.14.1",
+    "ultralytics": "8.4.174"
+  },
+  "resumed": false,
+  "training_time_note": null,
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "mps_determinism_note": "Some scatter/index operations are nondeterministic even with seed=42.",
+  "training_directory": "/Users/macbook/Desktop/traffic-cnn/runs/experiments/vehicle-road-yolo26s-long"
+}

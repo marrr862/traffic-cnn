@@ -44,9 +44,11 @@ class TimeScaleTests(unittest.TestCase):
 
     def test_time_scale_converts_to_real_time(self):
         with tempfile.TemporaryDirectory() as root:
-            # --max-seconds is real time: both runs process the same 75 frames.
-            normal = self.run_cli(root, 'normal', 3)
-            scaled = self.run_cli(root, 'scaled', 12, '--time-scale', '4')
+            # --max-seconds is real time: both runs process the same 75 frames. The minimum age and approach are
+            # measured in real time, so they pass different tracks at another scale; switch them off here.
+            rules = ('--min-track-age', '1', '--min-approach-frames', '0')
+            normal = self.run_cli(root, 'normal', 3, *rules)
+            scaled = self.run_cli(root, 'scaled', 12, '--time-scale', '4', *rules)
         self.assertEqual(normal['frames'], 75)
         self.assertEqual(scaled['frames'], 75)
         self.assertAlmostEqual(scaled['time_fps'], normal['source_fps']/4)
