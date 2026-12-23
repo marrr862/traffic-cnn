@@ -156,7 +156,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
     text(s, value, { x: x + 0.3, y: y + 0.65, w: 5.4, h: 0.75, fontSize: 34, bold: true, color: COL.teal });
     text(s, body, { x: x + 0.3, y: y + 1.4, w: 5.4, h: 0.55, fontSize: 14, color: COL.muted, valign: 'top' });
   });
-  text(s, '12 փորձ, mAP50 թեստային ընտրանքում։ Պարզ ընդլայնումը (augmentation) էական օգուտ չի տվել՝ ±0,1 կետ։',
+  text(s, '12 հիմնական փորձ, mAP50 թեստային ընտրանքում։ Պարզ ընդլայնումը (augmentation) էական օգուտ չի տվել՝ ±0,1 կետ։',
     { x: 0.6, y: 6.35, w: 11.5, h: 0.45, fontSize: 14, color: COL.muted, italic: true });
   notes(s, 5);
 }
@@ -180,7 +180,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   card(s, 9.2, 1.6, 3.5, 5.1, COL.asphalt);
   text(s, 'Առաջարկվող մոդել', { x: 9.45, y: 1.8, w: 3.0, h: 0.4, fontSize: 15, bold: true, color: COL.marking });
   text(s, 'vehicle-road-yolov8s-long', { x: 9.45, y: 2.2, w: 3.0, h: 0.4, fontSize: 14, color: 'D5DCE0' });
-  [['51,4%', 'VisDrone mAP50 (թեստ)'], ['90,2%', 'MIO-TCD mAP50 (թեստ)'], ['45,5%', 'YOLO26s՝ լավագույնը հավասար պայմաններում']].forEach(([v, l], i) => {
+  [['51,4%', 'VisDrone mAP50 (թեստ)'], ['90,2%', 'MIO-TCD mAP50 (թեստ)'], ['52,1%', 'YOLO26m՝ լրացուցիչ փորձ (val mAP50–95)']].forEach(([v, l], i) => {
     text(s, v, { x: 9.45, y: 2.85 + i * 1.25, w: 3.0, h: 0.65, fontSize: 32, bold: true, color: COL.white });
     text(s, l, { x: 9.45, y: 3.5 + i * 1.25, w: 3.0, h: 0.55, fontSize: 13, color: 'D5DCE0', valign: 'top' });
   });
@@ -362,7 +362,7 @@ function table(slide, rows, x, y, w, colW, fontSize = 14) {
   card(s, 6.75, 1.55, 5.95, 5.1, COL.asphalt);
   text(s, 'Հետագա աշխատանք', { x: 7.05, y: 1.75, w: 5.4, h: 0.45, fontSize: 19, bold: true, color: COL.marking });
   text(s, bullets([
-    'YOLO26s-ի և YOLO26m-ի ուսուցում GPU-ով',
+    'Հիմնական փորձերի կրկնություն YOLO26m մոդելով',
     'Արագության ստուգում BrnoCompSpeed հավաքածուով',
     'Անձրևի կանոնի ստուգում նոր տեսանյութերով',
     'Արտահանում Core ML և ONNX ձևաչափերով',
