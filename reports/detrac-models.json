@@ -259,6 +259,65 @@
    "processing_fps": 10.007536588268191,
    "weights": "runs/experiments/vehicle-road-yolo26s-long/weights/best.pt"
   },
+  "yolo26s-long-b16": {
+   "all": {
+    "reference": 388,
+    "predicted": 400,
+    "matched": 361,
+    "precision": 0.9025,
+    "recall": 0.9304123711340206,
+    "f1": 0.916243654822335,
+    "total_count_error": 0.030927835051546393,
+    "mape": 0.10965482702101872,
+    "class_accuracy": 0.9889196675900277
+   },
+   "sunny": {
+    "reference": 125,
+    "predicted": 122,
+    "matched": 108,
+    "precision": 0.8852459016393442,
+    "recall": 0.864,
+    "f1": 0.8744939271255061,
+    "total_count_error": -0.024,
+    "mape": 0.02928921568627451,
+    "class_accuracy": 1.0
+   },
+   "cloudy": {
+    "reference": 140,
+    "predicted": 151,
+    "matched": 134,
+    "precision": 0.8874172185430463,
+    "recall": 0.9571428571428572,
+    "f1": 0.9209621993127147,
+    "total_count_error": 0.07857142857142857,
+    "mape": 0.08984674329501917,
+    "class_accuracy": 1.0
+   },
+   "rainy": {
+    "reference": 58,
+    "predicted": 60,
+    "matched": 55,
+    "precision": 0.9166666666666666,
+    "recall": 0.9482758620689655,
+    "f1": 0.9322033898305084,
+    "total_count_error": 0.034482758620689655,
+    "mape": 0.3859649122807018,
+    "class_accuracy": 0.9636363636363636
+   },
+   "night": {
+    "reference": 65,
+    "predicted": 67,
+    "matched": 64,
+    "precision": 0.9552238805970149,
+    "recall": 0.9846153846153847,
+    "f1": 0.9696969696969697,
+    "total_count_error": 0.03076923076923077,
+    "mape": 0.0125,
+    "class_accuracy": 0.96875
+   },
+   "processing_fps": 6.78828738200247,
+   "weights": "runs/experiments/vehicle-road-yolo26s-long-b16/weights/best.pt"
+  },
   "yolo26m-coco": {
    "all": {
     "reference": 388,

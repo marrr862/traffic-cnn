@@ -32,14 +32,15 @@ Test mAP — на test-части собственного набора данн
 | vehicle-road-yolo26s (YOLO26s, тот же рецепт) | combined-road | 640 | 8 | 0.5421 | 0.3716 |
 | **vehicle-road-yolov8s-long** (рекомендуемая; продолжение vehicle-road-yolov8s, lr0 0.0005) | combined-road | 640 | 12 | 0.5565 | 0.3845 |
 | vehicle-road-yolo26s-long (дополнительный; продолжение vehicle-road-yolo26s, batch 8) | combined-road | 640 | 12 | 0.5644 | 0.3898 |
+| vehicle-road-yolo26s-long-b16 (дополнительный; то же с batch 16; Kaggle, Tesla T4) | combined-road | 640 | 12 | 0.5720 | 0.3940 |
 | vehicle-road-yolo26m (дополнительный; Kaggle, Tesla T4) | combined-road | 640 | 20 | 0.6252 | 0.4352 |
 | vehicle-scratch-pilot | visdrone-pilot | 416 | 15 | 0.0262 | 0.0087 |
 
-Все запуски: seed 42, Apple M4, 16 ГБ, MPS (кроме vehicle-road-yolo26m). Лучшая эпоха выбирается по validation. Часть операций MPS недетерминирована.
+Все запуски: seed 42, Apple M4, 16 ГБ, MPS (кроме vehicle-road-yolo26m и vehicle-road-yolo26s-long-b16). Лучшая эпоха выбирается по validation. Часть операций MPS недетерминирована.
 
 Сравнение архитектур YOLOv8s / YOLO11s / YOLO26s при одинаковом рецепте и подсчёт на UA-DETRAC — reports/MODEL_COMPARISON.md: YOLO26s лучшая из 8-эпоховых (val mAP50–95 45,5%, F1 подсчёта 0,883), но рекомендуемой по правилу выбора на validation остаётся vehicle-road-yolov8s-long (47,2%).
 
-Дополнительные модели, обученные после основных результатов (reports/DETRAC_MODELS.md): YOLO26s-long (val 47,9%, F1 подсчёта 0,926) и YOLO26m (val 52,1%, F1 0,913) против 47,2% и 0,920 у рекомендуемой. Рекомендуемая модель намеренно не изменена: основные опыты сделаны на ней. `scripts/select_model.py` теперь выбрал бы YOLO26m, потому что видит и дополнительные запуски.
+Дополнительные модели, обученные после основных результатов (reports/DETRAC_MODELS.md): YOLO26s-long (batch 8: val 47,9%, F1 подсчёта 0,926; batch 16: val 48,4%, F1 0,916) и YOLO26m (val 52,1%, F1 0,913) против 47,2% и 0,920 у рекомендуемой. Значимой разницы в подсчёте не обнаружено (reports/DETRAC_MODELS_CI.md). Рекомендуемая модель намеренно не изменена: основные опыты сделаны на ней. `scripts/select_model.py` теперь выбрал бы YOLO26m, потому что видит и дополнительные запуски.
 
 Подсчёт на UA-DETRAC по погоде (reports/DETRAC_BY_WEATHER.md, рекомендуемая модель, без мотоциклов): F1 ночью 0,962, в облачную погоду 0,929, в солнечную 0,899, в дождь 0,842. В дождь лишние пересечения дают в основном треки, появившиеся прямо у линии (вторая рамка на той же машине, брызги, отражения).
 
@@ -49,7 +50,7 @@ Test mAP — на test-части собственного набора данн
 
 ## Проверки и материалы
 
-118 автоматических проверок (`python -m pytest tests`) охватывают геометрию, калибровку, смену ID, соседние машины, тайлинг, преобразование разметки, сопоставление событий, источники видео, интерфейс и обработку видео. Проверки, требующие локальных весов или результатов, пропускаются при их отсутствии. Точность CNN определяется отдельными экспериментами.
+121 автоматических проверок (`python -m pytest tests`) охватывают геометрию, калибровку, смену ID, соседние машины, тайлинг, преобразование разметки, сопоставление событий, источники видео, интерфейс и обработку видео. Проверки, требующие локальных весов или результатов, пропускаются при их отсутствии. Точность CNN определяется отдельными экспериментами.
 
 Интерфейс: http://127.0.0.1:8501. Запуск: run_app.command. Инструкции: README.md, QUICKSTART.md. Метрики: reports/EXPERIMENT_REPORT.md, reports/DETRAC_RESULTS.md, reports/DETRAC_COUNTING.md, reports/COUNTING_RULES.md, reports/MODEL_COMPARISON.md, reports/DETRAC_BY_WEATHER.md, reports/RESOLUTION_RESULTS.md. Текст: thesis/DIPLOM.docx (вариант кафедры) и thesis/DIPLOMA.docx. Презентация: thesis/presentation/DEFENSE.pptx. Выступление: thesis/DEFENSE_SPEECH_hy.md, вопросы и ответы: thesis/DEFENSE_NOTES.md.
 

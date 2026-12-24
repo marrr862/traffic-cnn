@@ -56,7 +56,7 @@ traffic-cnn analyze --video data/video/vehicles.mp4 \
 | vehicle-road-yolov8s | 48,0% | 86,8% |
 | **vehicle-road-yolov8s-long** | **51,4%** | **90,2%** |
 
-Обученная позже YOLO26m точнее на картинках (val 52,1%), но считает не лучше (F1 0,913 против 0,920) и медленнее, поэтому рекомендуемая модель не изменена: [DETRAC_MODELS](reports/DETRAC_MODELS.md).
+Обученная позже YOLO26m точнее на картинках (val 52,1%), но считает не лучше (F1 0,913 против 0,920) и медленнее, поэтому рекомендуемая модель не изменена: [DETRAC_MODELS](reports/DETRAC_MODELS.md). Значимой разницы в подсчёте между моделями на 20 видео не обнаружено: [DETRAC_MODELS_CI](reports/DETRAC_MODELS_CI.md).
 
 Все 12 основных обучений: [reports/EXPERIMENT_REPORT.md](reports/EXPERIMENT_REPORT.md). YOLOv8s, YOLO11s и YOLO26s: [reports/MODEL_COMPARISON.md](reports/MODEL_COMPARISON.md).
 
@@ -81,7 +81,7 @@ UA-DETRAC не использовался в обучении. На 20 виде�
 python -m pytest tests
 ```
 
-118 тестов проверяют логику программы, но не точность CNN. Тесты, которым нужны веса и видео, без них пропускаются.
+121 тестов проверяют логику программы, но не точность CNN. Тесты, которым нужны веса и видео, без них пропускаются.
 
 ## Ограничения
 
